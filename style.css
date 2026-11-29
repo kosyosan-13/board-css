@@ -1,5 +1,5 @@
-/* ① フォントの読み込み（しっぽり明朝：幻想的・文学的な雰囲気） */
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&display=swap');
+/* ① 手書き風フォントの読み込み（Klee One） */
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
 
 /* 宵闇の深いネイビー背景＋星屑 */
 body {
@@ -15,7 +15,7 @@ body {
     linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%);
   background-color: #08122b;
   color: #eef3ff;
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", cursive, sans-serif;
   line-height: 1.9;
   margin: 0;
   padding: 20px 14px;
