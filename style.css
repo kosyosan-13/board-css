@@ -150,3 +150,13 @@ input[type="button"] {
   cursor: pointer;
   font-family: inherit;
 }
+
+/* 擬似要素でついている [ ] を消す */
+a::before,
+a::after,
+li::before,
+li::after,
+span::before,
+span::after {
+  content: none !important;
+}
