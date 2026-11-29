@@ -1,8 +1,8 @@
-/* フォント読み込み（Klee One） */
+/* ① フォントの読み込み（Klee One） */
 @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
 
-/* 宵闇の深いネイビー背景＋星屑 */
-body.board-black {
+/* ② 宵闇の深いネイビー背景＋星屑 */
+body {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
@@ -16,15 +16,14 @@ body.board-black {
   background-color: #08122b;
   color: #eef3ff;
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-  font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.9;
   margin: 0;
-  padding: 18px 14px 40px;
+  padding: 20px 14px;
 }
 
-/* 流れ星アニメーション */
-body.board-black::before,
-body.board-black::after {
+/* ③ 背景の流れ星 */
+body::before,
+body::after {
   content: "";
   position: fixed;
   top: -10%;
@@ -38,209 +37,123 @@ body.board-black::after {
   opacity: 0;
 }
 
-body.board-black::before {
+body::before {
   left: 75%;
   animation: shooting-star 7s ease-in-out infinite;
 }
 
-body.board-black::after {
+body::after {
   left: 35%;
   width: 100px;
   animation: shooting-star 11s ease-in-out 3.5s infinite;
 }
 
 @keyframes shooting-star {
-  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
-  5% { opacity: 1; }
-  20% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
-  100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
+  0% {
+    transform: translate(0, 0) rotate(-35deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate(-380px, 260px) rotate(-35deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-380px, 260px) rotate(-35deg);
+    opacity: 0;
+  }
 }
 
-/* コンテンツを中央寄せ＆流れ星より前面に */
-body.board-black > *:not(script) {
+/* 全体を中央にまとめて流れ星より手前に表示 */
+main, .container, .wrapper, #container, .thread, .diary {
   position: relative;
   z-index: 1;
   max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
 }
 
-/* 間の区切り線 <hr> を消す */
-hr {
+/* ④ 掲示板タイトル（銀月風の丸い枠） */
+h1, .title, .thread-title, .diary-title {
+  text-align: center;
+  color: #131c31;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dce6f7 65%, #b3c4e0 100%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 24px auto 42px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 32px rgba(200, 222, 255, 0.42);
+}
+
+/* ⑤ 投稿ブロック：ノート横線＋手書き風の囲い枠 */
+article, .post, .res, .entry, .comment, .item {
+  position: relative;
+  background-color: #0d121f;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(185, 212, 255, 0.14) 27px,
+    rgba(185, 212, 255, 0.14) 28px
+  );
+  color: #f2f5fa;
+  border: 1.5px solid rgba(195, 218, 255, 0.32) !important;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
+  padding: 36px 22px 26px 22px;
+  margin: 38px 0;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(185, 212, 255, 0.15);
+}
+
+/* ⑥ 記事タイトル・見出し：左上に斜めに貼った付箋風 */
+article h2, article h3, article .subject, article .entry-title,
+.post h2, .post h3, .post .subject, .post .entry-title,
+.res h2, .res h3, .res .subject,
+.entry h2, .entry h3, .entry .subject, .entry .entry-title {
+  position: absolute;
+  top: -16px;
+  left: -10px;
+  display: inline-block;
+  margin: 0;
+  padding: 5px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #141c30;
+  background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%);
+  border-left: 5px solid #84a7db;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+/* ⑦ 間の区切り線を非表示 */
+hr,
+article hr, .post hr, .res hr, .entry hr {
   display: none !important;
   border: none !important;
 }
 
-/* パンくず（スレッド一覧 > 宵闇と銀月） */
-.board-breadcrumbs,
-.breadcrumbs,
-.breadcrumb {
-  margin: 10px auto 14px;
-  font-size: 12.5px;
+article *, .post *, .res *, .entry * {
+  border-top: none;
+  border-bottom: none;
 }
 
-.breadcrumb {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.breadcrumb-item + .breadcrumb-item::before {
-  content: ">";
-  margin-right: 6px;
-  opacity: 0.7;
-}
-
-/* ナビゲーションボタン（書き込み・検索・ページ送りなど） */
-.btn-spacing,
-.per-page,
-.foot {
-  display: block;
-  margin: 14px auto;
-  font-size: 12.5px;
-  color: rgba(220, 232, 255, 0.85);
-}
-
-.btn-spacing a,
-.per-page a,
-.foot a {
-  display: inline-block;
-  padding: 2px 9px;
-  margin: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(185, 212, 255, 0.25);
-}
-
-.btn-spacing a:hover,
-.per-page a:hover,
-.foot a:hover {
-  background: rgba(168, 203, 255, 0.22);
-}
-
-/* 投稿ブロック全体（付箋＋ノートをまとめる枠） */
-.post {
-  position: relative;
-  margin: 36px auto 32px;
-  padding-top: 12px;
-}
-
-/* 左上に斜めに貼った付箋（.post-head：番号・名前・日時） */
-.post-head {
-  position: relative;
-  display: inline-block;
-  max-width: 92%;
-  margin-left: -6px;
-  margin-bottom: -10px;
-  padding: 7px 14px 7px 16px;
-  background: linear-gradient(135deg, #eef4ff 0%, #c8dcf8 100%);
-  border-left: 6px solid #7fa5dc;
-  border-radius: 3px 8px 8px 3px;
-  color: #131c31;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
-  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.38);
-  transform: rotate(-2.5deg);
-  z-index: 2;
-}
-
-.post-head a,
-.post-head .post-no,
-.post-head .name,
-.post-head .time {
-  color: #131c31 !important;
-  text-decoration: none;
-}
-
-.post-head .time {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 400;
-  opacity: 0.82;
-  margin-top: 2px;
-}
-
-/* 本文エリア：ノート風（ドット方眼＋左側の赤い縦線） */
-.post-body {
-  position: relative;
-  background-color: #0b101d;
-  background-image:
-    linear-gradient(90deg, transparent 32px, rgba(220, 125, 140, 0.32) 32px, rgba(220, 125, 140, 0.32) 33.5px, transparent 33.5px),
-    radial-gradient(rgba(185, 212, 255, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 22px 22px;
-  color: #f4f7ff;
-  border: 1px solid rgba(185, 212, 255, 0.25);
-  border-radius: 12px;
-  padding: 26px 18px 22px 44px;
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.16);
-  z-index: 1;
-}
-
-.post-body p.line-text,
-.post-body p {
-  font-size: 13.5px;
-  margin: 0 0 0.75em;
-}
-
-.post-body p:last-child {
-  margin-bottom: 0;
-}
-
-/* 投稿下のアクション（削除・管理・編集） */
-.post-actions {
-  margin-top: 10px;
-  text-align: right;
-  font-size: 11.5px;
-  color: rgba(205, 222, 255, 0.55);
-}
-
-.post-actions a {
-  display: inline-block;
-  padding: 2px 9px;
-  margin: 0 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #bdd6ff;
-}
-
-.post-actions a:hover {
-  background: rgba(168, 203, 255, 0.18);
-  color: #ffffff;
-}
-
-/* フッターや鍵ボタン */
-.relock-form {
-  display: inline-block;
-  margin-left: 6px;
-  color: rgba(205, 222, 255, 0.55);
-}
-
-button,
-.relock-btn,
-input[type="submit"],
-input[type="button"] {
-  background: #233b6e;
-  color: #ffffff;
-  border: 1px solid rgba(180, 210, 255, 0.35);
-  border-radius: 999px;
-  padding: 4px 12px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 12px;
-}
-
+/* リンク・入力欄・ボタン */
 a {
   color: #a8cbff;
   text-decoration: none;
 }
 
 a:hover {
-  color: #e4f0ff;
+  color: #e0edff;
 }
 
 input[type="text"],
@@ -249,32 +162,21 @@ textarea,
 select {
   background: rgba(15, 20, 34, 0.9);
   color: #f2f5fa;
-  border: 1px solid rgba(158, 197, 255, 0.35);
+  border: 1px solid rgba(158, 197, 255, 0.35) !important;
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 13.5px;
 }
 
-/* スマホでの微調整 */
-@media (max-width: 480px) {
-  body.board-black {
-    font-size: 13px;
-  }
-
-  .post-head {
-    max-width: 95%;
-    padding: 6px 12px 6px 14px;
-    font-size: 11.5px;
-  }
-
-  .post-body {
-    padding: 24px 14px 20px 38px;
-  }
-
-  .post-body p.line-text,
-  .post-body p {
-    font-size: 13px;
-  }
+button,
+input[type="submit"],
+input[type="button"] {
+  background: #233b6e;
+  color: #ffffff;
+  border: 1px solid rgba(180, 210, 255, 0.35) !important;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-family: inherit;
 }
