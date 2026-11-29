@@ -67,7 +67,7 @@ body::after {
 }
 
 /* 全体を中央にまとめて流れ星より手前に表示 */
-main, .container, .wrapper, #container, .thread, .diary {
+main, .container, .wrapper, #container, .thread, .diary, .posts, .res-list {
   position: relative;
   z-index: 1;
   max-width: 720px;
@@ -75,7 +75,7 @@ main, .container, .wrapper, #container, .thread, .diary {
 }
 
 /* ④ 掲示板タイトル（銀月風の丸い枠） */
-h1, .title, .thread-title, .diary-title {
+h1, .title, .thread-title, .diary-title, .board-title {
   text-align: center;
   color: #131c31;
   background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dce6f7 65%, #b3c4e0 100%);
@@ -91,40 +91,34 @@ h1, .title, .thread-title, .diary-title {
   box-shadow: 0 0 32px rgba(200, 222, 255, 0.42);
 }
 
-/* ⑤ 投稿ブロック：手書き風の囲い枠 */
-article, .post, .res, .entry, .comment, .item {
+/* ⑤ 投稿ブロック：ノート横線＋手書き風の囲い枠 */
+article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
   position: relative;
-  background-color: #0d121f;
+  background-color: #0d121f !important;
+  /* ノート風の横線（行間と合わせやすい28px間隔） */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(195, 218, 255, 0.16) 27px,
+    rgba(195, 218, 255, 0.16) 28px
+  ) !important;
   color: #f2f5fa;
-  border: 1.5px solid rgba(195, 218, 255, 0.32);
+  /* 手書き風に少しゆがませた囲い枠 */
+  border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
   border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
-  padding: 36px 22px 26px 22px;
-  margin: 38px 0;
+  padding: 38px 22px 26px 22px;
+  margin: 42px 0;
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.45),
     0 0 18px rgba(185, 212, 255, 0.15);
 }
 
-/* ⑥ 本文の行に合わせて引くノート横線（30px間隔＝line-heightと合わせる） */
-article p, .post p, .res p, .entry p, .comment p, .item p,
-.post-body, .res-body, .entry-body, .body, .text {
-  font-size: 15px;
-  line-height: 30px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 29px,
-    rgba(185, 212, 255, 0.16) 29px,
-    rgba(185, 212, 255, 0.16) 30px
-  );
-  background-position: 0 0;
-}
-
-/* ⑦ 付箋タイトル：枠の左上に斜めに配置 */
-article h2, article h3, article .subject, article .entry-title, article .title,
-.post h2, .post h3, .post .subject, .post .entry-title, .post .title,
-.res h2, .res h3, .res .subject, .res .title,
-.entry h2, .entry h3, .entry .subject, .entry .entry-title, .entry .title {
+/* ⑥ 記事タイトル・見出し：左上に斜めに貼った付箋風 */
+article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
+.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
+.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
+.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
   position: absolute;
   top: -16px;
   left: -10px;
@@ -142,14 +136,26 @@ article h2, article h3, article .subject, article .entry-title, article .title,
   z-index: 2;
 }
 
-/* ⑧ 間の区切り線を非表示 */
+/* ⑦ 間の区切り線・「編集中」の下の線などを非表示 */
 hr,
-article hr, .post hr, .res hr, .entry hr {
-  display: none !important;
-  border: none !important;
+article hr, .post hr, .res hr, .entry hr,
+article *, .post *, .res *, .entry * {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
 }
 
-/* リンク・入力欄・ボタン */
+hr {
+  display: none !important;
+}
+
+/* 付箋と入力欄・ボタンの枠線だけは元に戻す */
+article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
+.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
+.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
+.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
+  border-left: 5px solid #84a7db !important;
+}
+
 a {
   color: #a8cbff;
   text-decoration: none;
@@ -165,7 +171,7 @@ textarea,
 select {
   background: rgba(15, 20, 34, 0.9);
   color: #f2f5fa;
-  border: 1px solid rgba(158, 197, 255, 0.35);
+  border: 1px solid rgba(158, 197, 255, 0.35) !important;
   border-radius: 8px;
   padding: 10px 12px;
   box-sizing: border-box;
@@ -177,7 +183,7 @@ input[type="submit"],
 input[type="button"] {
   background: #233b6e;
   color: #ffffff;
-  border: 1px solid rgba(180, 210, 255, 0.35);
+  border: 1px solid rgba(180, 210, 255, 0.35) !important;
   border-radius: 999px;
   padding: 8px 18px;
   cursor: pointer;
