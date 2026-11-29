@@ -72,12 +72,10 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 投稿ブロック：ノート横線＋手書き風の囲い枠 */
-.post {
+/* ⑤ 投稿ブロック：上余白を広げて日付・本文と重ならないようにする */
+article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
   position: relative;
-  z-index: 1;
   background-color: #0d121f !important;
-  /* ノート風の横線 */
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
@@ -85,30 +83,41 @@ hr {
     rgba(195, 218, 255, 0.16) 27px,
     rgba(195, 218, 255, 0.16) 28px
   ) !important;
-  color: #f2f5fa !important;
-  /* 手書き風に少しゆがませた囲い枠 */
+  color: #f2f5fa;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
-  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
-  padding: 36px 22px 24px 22px !important;
-  margin: 40px 0 !important;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
+  padding: 58px 20px 26px 20px; /* 上余白をしっかり確保 */
+  margin: 44px 0;
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.15) !important;
+    0 0 18px rgba(185, 212, 255, 0.15);
 }
 
-/* ⑥ タイトル（番号＋名前）を枠の左上に斜めの付箋として配置 */
-.post .post-head {
-  position: relative;
-}
-
-.post .post-no,
-.post .name {
+/* ⑥ 記事タイトル：コンパクトな付箋風（高さ・幅をスリムに） */
+article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
+.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
+.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
+.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
+  position: absolute;
+  top: -12px;
+  left: 8px;
+  width: auto !important;
+  max-width: calc(100% - 24px);
+  min-height: 0 !important;
+  height: auto !important;
   display: inline-block;
-  background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%);
-  color: #141c30 !important;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  line-height: 1.35;
   font-weight: 600;
-  font-size: 13.5px;
-  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+  color: #141c30;
+  background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%);
+  border-left: 4px solid #84a7db !important;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-2deg);
+  z-index: 2;
 }
 
 /* 左上に飛び出す付箋の配置（番号〜名前をまとめて付箋風に） */
@@ -185,4 +194,8 @@ textarea,
 select,
 button {
   font-family: inherit !important;
+}
+
+article *, .post *, .res *, .entry *, .comment *, .item *, .thread-item *, .diary-entry * {
+  text-decoration: none !important;
 }
