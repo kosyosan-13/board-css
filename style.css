@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
 
 /* ② 宵闇の深いネイビー背景＋星屑 */
-body {
+body.board-black {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
@@ -12,18 +12,18 @@ body {
     radial-gradient(2px 2px at 65% 45%, rgba(220, 235, 255, 0.7), transparent),
     radial-gradient(1px 1px at 25% 70%, rgba(255, 255, 255, 0.55), transparent),
     radial-gradient(1.5px 1.5px at 88% 78%, rgba(255, 255, 255, 0.65), transparent),
-    linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%);
-  background-color: #08122b;
-  color: #eef3ff;
-  font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%) !important;
+  background-color: #08122b !important;
+  color: #eef3ff !important;
+  font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
   line-height: 1.9;
   margin: 0;
   padding: 20px 14px;
 }
 
 /* ③ 背景の流れ星 */
-body::before,
-body::after {
+body.board-black::before,
+body.board-black::after {
   content: "";
   position: fixed;
   top: -10%;
@@ -37,12 +37,12 @@ body::after {
   opacity: 0;
 }
 
-body::before {
+body.board-black::before {
   left: 75%;
   animation: shooting-star 7s ease-in-out infinite;
 }
 
-body::after {
+body.board-black::after {
   left: 35%;
   width: 100px;
   animation: shooting-star 11s ease-in-out 3.5s infinite;
@@ -66,36 +66,18 @@ body::after {
   }
 }
 
-/* 全体を中央にまとめて流れ星より手前に表示 */
-main, .container, .wrapper, #container, .thread, .diary, .posts, .res-list {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-/* ④ 掲示板タイトル（銀月風の丸い枠） */
-h1, .title, .thread-title, .diary-title, .board-title {
-  text-align: center;
-  color: #131c31;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dce6f7 65%, #b3c4e0 100%);
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  margin: 24px auto 42px;
-  padding: 24px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 32px rgba(200, 222, 255, 0.42);
+/* ④ 間の区切り線（<hr>）をすべて消す */
+hr {
+  display: none !important;
+  border: none !important;
 }
 
 /* ⑤ 投稿ブロック：ノート横線＋手書き風の囲い枠 */
-article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
+.post {
   position: relative;
+  z-index: 1;
   background-color: #0d121f !important;
-  /* ノート風の横線（行間と合わせやすい28px間隔） */
+  /* ノート風の横線 */
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
@@ -103,89 +85,104 @@ article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
     rgba(195, 218, 255, 0.16) 27px,
     rgba(195, 218, 255, 0.16) 28px
   ) !important;
-  color: #f2f5fa;
+  color: #f2f5fa !important;
   /* 手書き風に少しゆがませた囲い枠 */
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
-  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
-  padding: 38px 22px 26px 22px;
-  margin: 42px 0;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
+  padding: 36px 22px 24px 22px !important;
+  margin: 40px 0 !important;
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.15);
+    0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 記事タイトル・見出し：左上に斜めに貼った付箋風 */
-article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
-.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
-.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
-.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
+/* ⑥ タイトル（番号＋名前）を枠の左上に斜めの付箋として配置 */
+.post .post-head {
+  position: relative;
+}
+
+.post .post-no,
+.post .name {
+  display: inline-block;
+  background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%);
+  color: #141c30 !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* 左上に飛び出す付箋の配置（番号〜名前をまとめて付箋風に） */
+.post .post-head {
   position: absolute;
-  top: -16px;
+  top: -18px;
   left: -10px;
   display: inline-block;
-  margin: 0;
-  padding: 5px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #141c30;
   background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%);
   border-left: 5px solid #84a7db;
   border-radius: 3px 6px 6px 3px;
-  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+  padding: 4px 14px;
   transform: rotate(-3deg);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
   z-index: 2;
+  line-height: 1.4;
 }
 
-/* ⑦ 間の区切り線・「編集中」の下の線などを非表示 */
-hr,
-article hr, .post hr, .res hr, .entry hr,
-article *, .post *, .res *, .entry * {
-  border-top-color: transparent !important;
-  border-bottom-color: transparent !important;
+.post .post-head .post-no,
+.post .post-head .name {
+  background: none !important;
+  box-shadow: none !important;
+  color: #141c30 !important;
+  font-size: 13.5px;
 }
 
-hr {
-  display: none !important;
+.post .post-head a.post-no {
+  text-decoration: none;
 }
 
-/* 付箋と入力欄・ボタンの枠線だけは元に戻す */
-article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
-.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
-.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
-.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
-  border-left: 5px solid #84a7db !important;
+/* 日時は付箋のすぐ下・本文の上にさりげなく表示 */
+.post .time {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: rgba(215, 228, 255, 0.72) !important;
+  border: none !important;
 }
 
+/* 本文エリア（「編集中」の下に出ていた線も消す） */
+.post .post-body,
+.post .post-body p.line-text {
+  border: none !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
+  background: transparent !important;
+}
+
+.post .post-body p.line-text {
+  margin: 8px 0 14px;
+  line-height: 28px; /* ノート横線の間隔（28px）と合わせて行ごとに乗りやすく */
+}
+
+/* 下部の [削除][管理][編集] */
+.post .post-actions {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(215, 228, 255, 0.8);
+}
+
+/* リンク色 */
 a {
   color: #a8cbff;
-  text-decoration: none;
 }
 
 a:hover {
   color: #e0edff;
 }
 
-input[type="text"],
-input[type="password"],
+/* フォームやボタンもフォントを統一 */
+input,
 textarea,
-select {
-  background: rgba(15, 20, 34, 0.9);
-  color: #f2f5fa;
-  border: 1px solid rgba(158, 197, 255, 0.35) !important;
-  border-radius: 8px;
-  padding: 10px 12px;
-  box-sizing: border-box;
-  font-family: inherit;
-}
-
-button,
-input[type="submit"],
-input[type="button"] {
-  background: #233b6e;
-  color: #ffffff;
-  border: 1px solid rgba(180, 210, 255, 0.35) !important;
-  border-radius: 999px;
-  padding: 8px 18px;
-  cursor: pointer;
-  font-family: inherit;
+select,
+button {
+  font-family: inherit !important;
 }
