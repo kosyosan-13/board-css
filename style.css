@@ -252,19 +252,20 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
+/* 「編集中」の上に走るスクーター画像（透過PNG対応） */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 28px !important;
-  height: 12px !important;
-  margin: 0 auto 6px !important;
-  border-radius: 10px 14px 3px 5px !important;
-  background: #eef5ff !important;
-  box-shadow:
-    -8px 9px 0 -2px #eef5ff,
-    9px 9px 0 -2px #eef5ff,
-    0 0 10px rgba(215, 235, 255, 0.85) !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 auto 4px !important;
+  background-color: transparent !important;
+  background-image: url("https://kosyosan-13.github.io/board-css/7728-removebg-preview.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  filter: invert(1) brightness(1.1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
   animation: scooter-run-top 3.4s ease-in-out infinite !important;
 }
 
