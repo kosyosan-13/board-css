@@ -59,21 +59,10 @@ body.board-black::after {
 }
 
 @keyframes shooting-star {
-  0% {
-    transform: translate(0, 0) rotate(-35deg);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  20% {
-    transform: translate(-380px, 260px) rotate(-35deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(-380px, 260px) rotate(-35deg);
-    opacity: 0;
-  }
+  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+  5% { opacity: 1; }
+  20% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
+  100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
 /* ④ 間の区切り線（<hr>）をすべて消す */
@@ -82,7 +71,7 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 投稿ブロック（2レス目以降）：ノート横線＋手書き風の囲い */
+/* ⑤ 通常の投稿ブロック（ノートデザイン） */
 article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
   position: relative;
   background-color: #0d121f !important;
@@ -103,7 +92,7 @@ article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
     0 0 18px rgba(185, 212, 255, 0.15);
 }
 
-/* ⑥ 付箋タイトル：二段折り返しを防いでコンパクトな1行付箋にする */
+/* ⑥ 付箋タイトル */
 .post .post-head,
 article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
 .post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
@@ -149,17 +138,16 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（見出しエリア）：枠なし・白い薄めの線で描く砂浜＆波打ち際 */
-.post:first-of-type,
-article:first-of-type {
+/* ⑦ 1レス目だけを見出しエリアにする（箱なし・白い薄線の波打ち際＆砂浜） */
+.post:first-of-type {
   position: relative !important;
   background: transparent !important;
   background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 16px 10px 24px !important;
-  margin: 12px auto 34px !important;
+  padding: 16px 10px 18px !important;
+  margin: 10px auto 36px !important;
   text-align: center !important;
   overflow: visible !important;
 }
@@ -175,7 +163,7 @@ article:first-of-type {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
-  margin: 0 auto 10px !important;
+  margin: 0 auto 8px !important;
   padding: 0 !important;
   border: none !important;
   border-radius: 0 !important;
@@ -185,95 +173,109 @@ article:first-of-type {
   display: block !important;
   color: #eef3ff !important;
   line-height: 1.85 !important;
-  font-weight: 400 !important;
-  text-shadow: none !important;
+  text-align: center !important;
 }
 
 .post:first-of-type .post-actions {
-  margin-top: 10px !important;
+  margin-top: 8px !important;
   font-size: 12px !important;
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
-/* 砂浜の輪郭・波打ち際の白い薄線 */
+/* 2レス目以降は必ず通常のノート表示に戻す（first-of-type誤爆防止） */
+.post ~ .post {
+  position: relative !important;
+  background-color: #0d121f !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(195, 218, 255, 0.16) 27px,
+    rgba(195, 218, 255, 0.16) 28px
+  ) !important;
+  border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
+  padding: 52px 20px 26px 20px !important;
+  margin: 44px 0 !important;
+  text-align: left !important;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(185, 212, 255, 0.15) !important;
+}
+
+.post ~ .post .post-head {
+  display: inline-block !important;
+}
+
+.post ~ .post .time {
+  display: block !important;
+}
+
+.post ~ .post .post-body,
+.post ~ .post .post-body p.line-text {
+  text-align: left !important;
+}
+
+.post ~ .post::before,
+.post ~ .post::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 1レス目下の「白い薄線で描く水平線・波打ち際・砂浜の輪郭」 */
 .post:first-of-type::after {
   content: "";
   display: block;
   width: 100%;
-  max-width: 440px;
-  height: 118px;
-  margin: 10px auto 0;
-  position: relative;
-  z-index: 1;
-  /* 砂浜のやわらかな面＋白い薄めの線 */
-  background:
-    /* 波打ち際の白い薄線 */
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 44%,
-      rgba(235, 245, 255, 0.28) 45%,
-      transparent 47%,
-      transparent 52%,
-      rgba(235, 245, 255, 0.16) 53%,
-      transparent 55%,
-      transparent 100%
-    ),
-    /* 砂浜のやさしいグラデーション（手前に向かって少し明るく） */
-    linear-gradient(
-      180deg,
-      rgba(16, 38, 78, 0.35) 0%,
-      rgba(26, 58, 108, 0.28) 45%,
-      rgba(165, 182, 208, 0.10) 46%,
-      rgba(210, 222, 240, 0.14) 75%,
-      rgba(225, 235, 250, 0.06) 100%
-    );
-  /* 砂浜エリア全体を白い薄めの線で囲む */
-  border-top: 1px solid rgba(235, 245, 255, 0.22);
-  border-bottom: 1px solid rgba(235, 245, 255, 0.22);
-  border-radius: 50% 50% 24% 24% / 18px 18px 14px 14px;
+  max-width: 420px;
+  height: 110px;
+  margin: 12px auto 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110' fill='none'><line x1='20' y1='22' x2='380' y2='22' stroke='rgba(235,245,255,0.22)' stroke-width='1'/><path d='M 40 36 Q 130 33 210 36 T 360 35' stroke='rgba(235,245,255,0.14)' stroke-width='1'/><path d='M 15 56 Q 110 48 210 56 T 385 52' stroke='rgba(235,245,255,0.34)' stroke-width='1.2'/><path d='M 30 63 Q 135 56 230 63 T 370 60' stroke='rgba(235,245,255,0.18)' stroke-width='1'/><path d='M 25 98 Q 200 105 375 98' stroke='rgba(235,245,255,0.16)' stroke-width='1'/></svg>");
 }
 
-/* 歩く足跡（砂浜の上を順番に歩いているように浮かび上がる動き） */
+/* 砂浜の白い薄線足跡が1歩ずつ順番に歩いて浮かぶアニメーション */
 .post:first-of-type::before {
   content: "";
   position: absolute;
-  bottom: 28px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: 120px;
-  height: 54px;
+  width: 180px;
+  height: 50px;
   pointer-events: none;
   z-index: 2;
-  /* 1歩〜4歩の足跡を白い薄めの輪郭・影で表現 */
-  background:
-    radial-gradient(ellipse 4px 6.5px at 22% 82%, rgba(235, 245, 255, 0.32) 60%, transparent 72%),
-    radial-gradient(ellipse 4px 6.5px at 42% 66%, rgba(235, 245, 255, 0.32) 60%, transparent 72%),
-    radial-gradient(ellipse 3.5px 6px at 62% 48%, rgba(235, 245, 255, 0.32) 60%, transparent 72%),
-    radial-gradient(ellipse 3.5px 5.5px at 80% 30%, rgba(235, 245, 255, 0.32) 60%, transparent 72%);
-  animation: walk-steps 5.5s ease-in-out infinite;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 50' fill='none'><ellipse cx='42' cy='38' rx='3.2' ry='5.8' transform='rotate(18 42 38)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='68' cy='33' rx='3.2' ry='5.8' transform='rotate(14 68 33)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='95' cy='25' rx='3' ry='5.4' transform='rotate(20 95 25)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='122' cy='20' rx='2.8' ry='5' transform='rotate(15 122 20)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/></svg>");
+  animation: beach-walk 4.8s ease-in-out infinite;
 }
 
-@keyframes walk-steps {
+@keyframes beach-walk {
   0% {
-    opacity: 0.12;
-    transform: translateX(-54%) translateY(4px);
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
   }
-  25% {
-    opacity: 0.45;
-    transform: translateX(-51%) translateY(1px);
+  20% {
+    opacity: 0.85;
+    clip-path: inset(0 72% 0 0);
   }
-  50% {
-    opacity: 0.72;
-    transform: translateX(-49%) translateY(-2px);
+  45% {
+    opacity: 0.95;
+    clip-path: inset(0 45% 0 0);
   }
-  75% {
-    opacity: 0.45;
-    transform: translateX(-47%) translateY(-4px);
+  70% {
+    opacity: 0.95;
+    clip-path: inset(0 0% 0 0);
+  }
+  88% {
+    opacity: 0.25;
+    clip-path: inset(0 0% 0 0);
   }
   100% {
-    opacity: 0.12;
-    transform: translateX(-45%) translateY(-6px);
+    opacity: 0;
+    clip-path: inset(0 0% 0 0);
   }
 }
 
