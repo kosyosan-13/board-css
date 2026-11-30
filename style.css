@@ -90,7 +90,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ノート内側（.post-body）：水が増えてそのままキープし、緩やかに波打つ */
+/* ノート内側（.post-body）：水の色はつけず、水位の線だけが上がって緩やかに波打つ */
 body.board-black #postList .post .post-body,
 body.board-black .post:not(.first) .post-body {
   position: relative !important;
@@ -102,12 +102,13 @@ body.board-black .post:not(.first) .post-body {
     linear-gradient(
       178deg,
       transparent 0%,
-      transparent calc(98% - var(--water-h, 55%)),
-      rgba(225, 242, 255, 0.42) calc(100% - var(--water-h, 55%)),
-      rgba(145, 198, 255, 0.24) calc(103% - var(--water-h, 55%)),
-      rgba(95, 165, 245, 0.36) 100%
+      transparent calc(99.2% - var(--water-h, 55%)),
+      rgba(225, 240, 255, 0.45) calc(100% - var(--water-h, 55%)),
+      rgba(225, 240, 255, 0.45) calc(100.6% - var(--water-h, 55%)),
+      transparent calc(101.4% - var(--water-h, 55%)),
+      transparent 100%
     ) !important;
-  animation: fill-and-ripple 12s ease-in-out infinite !important;
+  animation: water-line-rise-and-ripple 12s ease-in-out infinite !important;
 }
 
 @property --water-h {
@@ -116,7 +117,7 @@ body.board-black .post:not(.first) .post-body {
   initial-value: 55%;
 }
 
-@keyframes fill-and-ripple {
+@keyframes water-line-rise-and-ripple {
   0% {
     --water-h: 0%;
   }
