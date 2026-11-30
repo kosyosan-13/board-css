@@ -139,7 +139,7 @@ hr {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（.post.first）：枠なし見出し＋白い薄線の海・砂浜＋歩く足跡 */
+/* ⑦ 1レス目（.post.first）：名前・番号・日時は非表示、枠なし・演出なし */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -147,45 +147,23 @@ hr {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 18px 10px 18px !important;
-  margin: 12px auto 34px !important;
+  padding: 12px 10px 18px !important;
+  margin: 10px auto 32px !important;
   text-align: center !important;
   overflow: visible !important;
 }
 
-/* 1レス目の番号と日時は隠して、名前（タイトル）を見出しとして表示 */
-.post.first .post-head {
-  position: static !important;
-  display: block !important;
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-  padding: 0 !important;
-  margin: 0 0 8px !important;
-  font-size: 0 !important;
-  line-height: 1.5 !important;
-}
-
+.post.first .post-head,
+.post.first .post-head .name,
 .post.first .post-head a.post-no,
 .post.first .post-head .time,
-.post.first .post-head br {
+.post.first .post-head br,
+.post.first::before,
+.post.first::after {
   display: none !important;
+  content: none !important;
 }
 
-.post.first .post-head .name {
-  display: inline-block !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  color: #f3f7ff !important;
-  letter-spacing: 0.08em !important;
-  background: none !important;
-  box-shadow: none !important;
-  padding: 0 0 6px 0 !important;
-  border-bottom: 1px solid rgba(235, 245, 255, 0.25) !important;
-}
-
-/* 1レス目の本文（枠なし・背景線なし） */
 .post.first .post-body,
 .post.first .post-body p.line-text {
   position: relative !important;
@@ -200,8 +178,8 @@ hr {
   background-image: none !important;
   box-shadow: none !important;
   display: block !important;
-  color: rgba(238, 243, 255, 0.88) !important;
-  line-height: 1.8 !important;
+  color: rgba(238, 243, 255, 0.9) !important;
+  line-height: 1.85 !important;
   text-align: center !important;
 }
 
@@ -209,63 +187,6 @@ hr {
   margin-top: 8px !important;
   font-size: 12px !important;
   opacity: 0.72;
-}
-
-/* 1レス目下の「白い薄線で描く水平線・波打ち際・砂浜の輪郭」 */
-.post.first::after {
-  content: "";
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: 110px;
-  margin: 12px auto 0;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110' fill='none'><line x1='20' y1='22' x2='380' y2='22' stroke='rgba(235,245,255,0.22)' stroke-width='1'/><path d='M 40 36 Q 130 33 210 36 T 360 35' stroke='rgba(235,245,255,0.14)' stroke-width='1'/><path d='M 15 56 Q 110 48 210 56 T 385 52' stroke='rgba(235,245,255,0.34)' stroke-width='1.2'/><path d='M 30 63 Q 135 56 230 63 T 370 60' stroke='rgba(235,245,255,0.18)' stroke-width='1'/><path d='M 25 98 Q 200 105 375 98' stroke='rgba(235,245,255,0.16)' stroke-width='1'/></svg>");
-}
-
-/* 砂浜の白い薄線足跡が1歩ずつ順番に歩いて浮かぶアニメーション */
-.post.first::before {
-  content: "";
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 180px;
-  height: 50px;
-  pointer-events: none;
-  z-index: 2;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 50' fill='none'><ellipse cx='42' cy='38' rx='3.2' ry='5.8' transform='rotate(18 42 38)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='68' cy='33' rx='3.2' ry='5.8' transform='rotate(14 68 33)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='95' cy='25' rx='3' ry='5.4' transform='rotate(20 95 25)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/><ellipse cx='122' cy='20' rx='2.8' ry='5' transform='rotate(15 122 20)' stroke='rgba(235,245,255,0.35)' stroke-width='1'/></svg>");
-  animation: beach-walk 4.8s ease-in-out infinite;
-}
-
-@keyframes beach-walk {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  20% {
-    opacity: 0.85;
-    clip-path: inset(0 72% 0 0);
-  }
-  45% {
-    opacity: 0.95;
-    clip-path: inset(0 45% 0 0);
-  }
-  70% {
-    opacity: 0.95;
-    clip-path: inset(0 0% 0 0);
-  }
-  88% {
-    opacity: 0.25;
-    clip-path: inset(0 0% 0 0);
-  }
-  100% {
-    opacity: 0;
-    clip-path: inset(0 0% 0 0);
-  }
 }
 
 /* ⑧ 本文・操作ボタンの整頓 */
