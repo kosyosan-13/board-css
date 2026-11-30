@@ -28,7 +28,7 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px;
+  padding: 20px 14px 140px;
 }
 
 /* ③ 背景の流れ星 */
@@ -65,18 +65,82 @@ body.board-black::after {
   100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ 間の区切り線（<hr>）をすべて消す */
+/* ④ ページ下部に溜まる水＆ウネウネ波＋落ちてくる水滴（html::after で画面下に固定描画） */
+html::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: repeat-x, no-repeat;
+  background-image:
+    /* ウネウネした波＋下の水たまり */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100' preserveAspectRatio='none'%3E%3Cpath d='M0,26 Q30,8 60,26 T120,26 T180,26 T240,26 L240,100 L0,100 Z' fill='rgba(115,175,245,0.28)'/%3E%3Cpath d='M0,26 Q30,8 60,26 T120,26 T180,26 T240,26' fill='none' stroke='rgba(225,242,255,0.72)' stroke-width='2'/%3E%3C/svg%3E"),
+    /* 落ちてくる水滴 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12,2 C12,2 21,15 21,21 A9,9 0 0,1 3,21 C3,15 12,2 12,2 Z' fill='rgba(225,243,255,0.88)' stroke='rgba(255,255,255,0.95)' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size:
+    240px var(--page-water-h, 58%),
+    12px 16px;
+  background-position:
+    var(--page-wave-x, 0px) 100%,
+    76% var(--page-drop-top, 4%);
+  animation:
+    page-wave-move 4.2s linear infinite,
+    page-water-fill 9s ease-in-out infinite,
+    page-drop-fall 2.6s ease-in infinite;
+}
+
+@property --page-wave-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --page-water-h {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 35%;
+}
+
+@property --page-drop-top {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 4%;
+}
+
+@keyframes page-wave-move {
+  0% { --page-wave-x: 0px; }
+  100% { --page-wave-x: 240px; }
+}
+
+@keyframes page-water-fill {
+  0% { --page-water-h: 22%; }
+  50% { --page-water-h: 65%; }
+  80% { --page-water-h: 82%; }
+  100% { --page-water-h: 22%; }
+}
+
+@keyframes page-drop-fall {
+  0% { --page-drop-top: 4%; }
+  85% { --page-drop-top: 52%; }
+  100% { --page-drop-top: 62%; }
+}
+
+/* ⑤ 間の区切り線（<hr>）をすべて消す */
 hr {
   display: none !important;
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠＋ウネウネ波＆水滴で水が溜まる演出 */
+/* ⑥ 2レス目以降（#postList .post）：罫線なしのノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
   display: block !important;
-  background-color: rgba(13, 18, 31, 0.88) !important;
+  background-color: rgba(13, 18, 31, 0.85) !important;
   background-image: none !important;
   color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
@@ -90,90 +154,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* 枠の中にウネウネした波＋水滴＋溜まっていく水を描く */
-body.board-black #postList .post .post-body,
-body.board-black .post:not(.first) .post-body {
-  position: relative !important;
-  border-radius: 10px !important;
-  padding: 12px 14px !important;
-  margin-top: 4px !important;
-  background-color: transparent !important;
-  background-repeat: repeat-x, no-repeat !important;
-  background-image:
-    /* ウネウネ波＋下の水の面（SVG） */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' preserveAspectRatio='none'%3E%3Cpath d='M0,18 Q30,4 60,18 T120,18 T180,18 T240,18 L240,80 L0,80 Z' fill='rgba(125,185,255,0.28)'/%3E%3Cpath d='M0,18 Q30,4 60,18 T120,18 T180,18 T240,18' fill='none' stroke='rgba(225,242,255,0.75)' stroke-width='2'/%3E%3C/svg%3E"),
-    /* 落ちてくる水滴（SVGの雫） */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12,2 C12,2 21,15 21,21 A9,9 0 0,1 3,21 C3,15 12,2 12,2 Z' fill='rgba(220,240,255,0.85)' stroke='rgba(255,255,255,0.9)' stroke-width='1.2'/%3E%3C/svg%3E") !important;
-  background-size:
-    240px var(--wave-h, 55%),
-    12px 16px !important;
-  background-position:
-    var(--wave-x, 0px) 100%,
-    72% var(--drop-top, 6%) !important;
-  animation:
-    wave-slosh 4s linear infinite,
-    water-rise 7.5s ease-in-out infinite,
-    drop-fall 2.5s ease-in infinite !important;
-}
-
-@property --wave-x {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --wave-h {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 20%;
-}
-
-@property --drop-top {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 5%;
-}
-
-/* 波が横方向にウネウネ流れる */
-@keyframes wave-slosh {
-  0% {
-    --wave-x: 0px;
-  }
-  100% {
-    --wave-x: 240px;
-  }
-}
-
-/* 水位が下からじわっと上がって溜まる */
-@keyframes water-rise {
-  0% {
-    --wave-h: 15%;
-  }
-  50% {
-    --wave-h: 65%;
-  }
-  80% {
-    --wave-h: 85%;
-  }
-  100% {
-    --wave-h: 15%;
-  }
-}
-
-/* 水滴が上から下へポトンと落ちる */
-@keyframes drop-fall {
-  0% {
-    --drop-top: 4%;
-  }
-  85% {
-    --drop-top: 72%;
-  }
-  100% {
-    --drop-top: 82%;
-  }
-}
-
-/* ⑥ 2レス目以降の付箋タイトル（元の枠上・左寄りの位置に戻す） */
+/* ⑦ 2レス目以降の付箋タイトル（1行コンパクト） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
@@ -218,7 +199,7 @@ body.board-black .post:not(.first) .post-body {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（.post.first）：星と細線で飾る見出しエリア */
+/* ⑧ 1レス目（.post.first）：星と細線で飾る見出しエリア */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -304,7 +285,7 @@ body.board-black .post:not(.first) .post-body {
   opacity: 0.75;
 }
 
-/* ⑧ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑨ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -352,7 +333,7 @@ body.board-black .post:not(.first) .post-body {
   font-size: 11.5px !important;
 }
 
-/* ⑨ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
+/* ⑩ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -394,10 +375,9 @@ body.board-black .post:not(.first) .post-body {
   font-size: 11.5px !important;
 }
 
-/* ⑩ 本文・操作ボタンの整頓 */
+/* ⑪ 本文・操作ボタンの整頓 */
+.post .post-body,
 .post .post-body p.line-text {
-  position: relative;
-  z-index: 1;
   border: none !important;
   border-bottom: none !important;
   text-decoration: none !important;
