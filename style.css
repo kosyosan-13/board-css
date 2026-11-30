@@ -72,9 +72,10 @@ hr {
 }
 
 /* ⑤ 2レス目以降（#postList .post）：罫線なしの枠＋中に水が溜まる演出 */
-#postList .post,
-.post:not(.first) {
+body.board-black #postList .post,
+body.board-black .post:not(.first) {
   position: relative !important;
+  display: block !important;
   background-color: rgba(13, 18, 31, 0.85) !important;
   background-image: none !important;
   color: #f2f5fa !important;
@@ -89,46 +90,50 @@ hr {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* 枠の中に溜まっていく水 */
-#postList .post::before,
-.post:not(.first)::before {
+/* 枠の中に下から上へ溜まっていく水（::afterで確実に描画） */
+body.board-black #postList .post::after,
+body.board-black .post:not(.first)::after {
   content: "" !important;
+  display: block !important;
+  visibility: visible !important;
   position: absolute !important;
-  left: -8% !important;
-  right: -8% !important;
+  left: 0 !important;
+  right: 0 !important;
   bottom: 0 !important;
-  height: 125% !important;
+  top: auto !important;
+  width: 100% !important;
+  height: 0% !important;
   background: linear-gradient(
     to top,
-    rgba(110, 165, 235, 0.28) 0%,
-    rgba(155, 200, 255, 0.18) 68%,
-    rgba(225, 240, 255, 0.34) 70%,
-    rgba(225, 240, 255, 0.0) 73%
+    rgba(105, 170, 245, 0.45) 0%,
+    rgba(150, 200, 255, 0.30) 85%,
+    rgba(230, 245, 255, 0.55) 100%
   ) !important;
-  transform: translateY(100%) !important;
-  animation: fill-note-water 7s ease-in-out infinite !important;
+  border-top: 1.5px solid rgba(240, 248, 255, 0.75) !important;
+  box-shadow: 0 -4px 14px rgba(185, 225, 255, 0.3) !important;
+  animation: fill-note-water 6.5s ease-in-out infinite !important;
   pointer-events: none !important;
   z-index: 0 !important;
 }
 
 @keyframes fill-note-water {
   0% {
-    transform: translateY(100%);
+    height: 0%;
   }
   70% {
-    transform: translateY(20%);
+    height: 85%;
   }
   85% {
-    transform: translateY(24%);
+    height: 80%;
   }
   100% {
-    transform: translateY(100%);
+    height: 0%;
   }
 }
 
 /* 枠の中の要素（付箋・本文・操作ボタン）は水より前面に出す */
-#postList .post > *,
-.post:not(.first) > * {
+body.board-black #postList .post > *,
+body.board-black .post:not(.first) > * {
   position: relative !important;
   z-index: 1 !important;
 }
@@ -303,15 +308,15 @@ hr {
   content: "↑" !important;
 }
 .btn-spacing a[href*="/write"]::before {
-  content: "\270E\FE0E" !important;
+  content: "✎" !important;
   font-size: 11.5px !important;
 }
 .btn-spacing a[href*="/search"]::before {
-  content: "\26B2\FE0E" !important;
+  content: "⚲" !important;
   font-size: 11.5px !important;
 }
 
-/* ⑨ [ ] や削除・管理・編集の文字を消して、白黒記号だけを並べる */
+/* ⑨ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -340,16 +345,18 @@ hr {
 }
 
 .post-actions a.edit::before {
-  content: "\270E\FE0E" !important;
+  content: "✎" !important;
 }
 
 .post-actions a.delete::before {
-  content: "\2715\FE0E" !important;
+  content: "✕" !important;
   font-size: 11px !important;
 }
 
+/* 歯車(⚙)はTwemojiにカラー化されるため、確実に白黒の「❖」を使用 */
 .post-actions a[href*="thread-setting"]::before {
-  content: "\2699\FE0E" !important;
+  content: "❖" !important;
+  font-size: 11.5px !important;
 }
 
 /* ⑩ 本文・操作ボタンの整頓 */
