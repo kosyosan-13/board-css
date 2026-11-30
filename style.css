@@ -71,7 +71,7 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠（付箋が枠上に出られるようoverflowはvisible） */
+/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -90,7 +90,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ノート内側（.post-body）：水滴が落ちて水が溜まる演出を背景グラデーションで表現 */
+/* ノート内側（.post-body）：水が増えてそのままキープし、緩やかに波打つ */
 body.board-black #postList .post .post-body,
 body.board-black .post:not(.first) .post-body {
   position: relative !important;
@@ -99,76 +99,48 @@ body.board-black .post:not(.first) .post-body {
   margin-top: 4px !important;
   background-color: transparent !important;
   background-image:
-    /* 落ちてくる水滴（小さな光の粒） */
-    radial-gradient(circle 3.5px at 72% var(--drop-y, 12%), rgba(235, 248, 255, var(--drop-a, 0.85)) 0%, rgba(150, 205, 255, 0.2) 70%, transparent 100%),
-    /* 下から溜まっていく水 */
     linear-gradient(
-      to top,
-      rgba(95, 165, 245, 0.38) 0%,
-      rgba(145, 198, 255, 0.24) var(--water-h, 45%),
-      rgba(225, 242, 255, 0.42) calc(var(--water-h, 45%) + 1.5%),
-      transparent calc(var(--water-h, 45%) + 2.5%)
+      178deg,
+      transparent 0%,
+      transparent calc(98% - var(--water-h, 55%)),
+      rgba(225, 242, 255, 0.42) calc(100% - var(--water-h, 55%)),
+      rgba(145, 198, 255, 0.24) calc(103% - var(--water-h, 55%)),
+      rgba(95, 165, 245, 0.36) 100%
     ) !important;
-  animation: water-drop-and-fill 7s ease-in-out infinite !important;
+  animation: fill-and-ripple 12s ease-in-out infinite !important;
 }
 
 @property --water-h {
   syntax: "<percentage>";
   inherits: false;
-  initial-value: 0%;
+  initial-value: 55%;
 }
 
-@property --drop-y {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 8%;
-}
-
-@property --drop-a {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@keyframes water-drop-and-fill {
+@keyframes fill-and-ripple {
   0% {
     --water-h: 0%;
-    --drop-y: 8%;
-    --drop-a: 0.9;
   }
-  18% {
-    --water-h: 12%;
-    --drop-y: 55%;
-    --drop-a: 0.85;
+  22% {
+    --water-h: 55%;
   }
-  25% {
-    --water-h: 22%;
-    --drop-y: 78%;
-    --drop-a: 0;
+  40% {
+    --water-h: 51%;
   }
-  50% {
+  58% {
+    --water-h: 58%;
+  }
+  76% {
     --water-h: 52%;
-    --drop-y: 12%;
-    --drop-a: 0.9;
   }
-  75% {
-    --water-h: 82%;
-    --drop-y: 22%;
-    --drop-a: 0.85;
-  }
-  88% {
-    --water-h: 78%;
-    --drop-y: 10%;
-    --drop-a: 0;
+  92% {
+    --water-h: 57%;
   }
   100% {
-    --water-h: 0%;
-    --drop-y: 8%;
-    --drop-a: 0.9;
+    --water-h: 55%;
   }
 }
 
-/* ⑥ 2レス目以降の付箋タイトル（元の枠上・左寄りの位置に戻す） */
+/* ⑥ 2レス目以降の付箋タイトル（元の枠上・左寄りの位置） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
