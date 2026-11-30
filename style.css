@@ -265,34 +265,47 @@ hr {
   content: "↑" !important;
 }
 .btn-spacing a[href*="/write"]::before {
-  content: "✎" !important;
+  content: "\270E\FE0E" !important;
   font-size: 11.5px !important;
 }
 .btn-spacing a[href*="/search"]::before {
-  content: "⚲" !important;
+  content: "\26B2\FE0E" !important;
   font-size: 11.5px !important;
 }
 
-/* ⑨ 削除・管理・編集リンクに小さめの白黒記号を添える */
-.post-actions a.edit::before {
-  content: "✎ ";
+/* ⑨ 削除・管理・編集の文字を消して、白黒記号だけを表示 */
+.post-actions {
+  font-size: 11.5px !important;
+  color: rgba(215, 230, 255, 0.45) !important;
+}
+
+.post-actions a {
+  font-size: 0 !important;
+  color: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 4px !important;
+}
+
+.post-actions a::before {
   font-family: "Klee One", sans-serif !important;
-  font-size: 11px !important;
-  opacity: 0.85;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  color: rgba(225, 238, 255, 0.85) !important;
+}
+
+.post-actions a.edit::before {
+  content: "\270E\FE0E" !important;
 }
 
 .post-actions a.delete::before {
-  content: "✕ ";
-  font-family: "Klee One", sans-serif !important;
-  font-size: 10.5px !important;
-  opacity: 0.8;
+  content: "\2715\FE0E" !important;
+  font-size: 11px !important;
 }
 
 .post-actions a[href*="thread-setting"]::before {
-  content: "⚙ ";
-  font-family: "Klee One", sans-serif !important;
-  font-size: 11px !important;
-  opacity: 0.85;
+  content: "\2699\FE0E" !important;
 }
 
 /* ⑩ 本文・操作ボタンの整頓 */
@@ -311,8 +324,6 @@ hr {
 
 #postList .post .post-actions {
   margin-top: 14px;
-  font-size: 12px;
-  color: rgba(215, 228, 255, 0.8);
 }
 
 a {
