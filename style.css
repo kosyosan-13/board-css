@@ -28,7 +28,7 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 120px;
+  padding: 20px 14px 140px;
 }
 
 /* ③ 背景の流れ星 */
@@ -65,13 +65,94 @@ body.board-black::after {
   100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ 間の区切り線（<hr>）をすべて消す */
+/* ④ ページ下部に落ちてくる雨粒と広がる波紋 */
+.per-page {
+  position: relative;
+  padding-bottom: 56px;
+}
+
+.per-page::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 170px !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-left: -6px !important;
+  background: #ffffff !important;
+  border-radius: 0% 100% 50% 50% / 0% 50% 50% 100% !important;
+  transform: rotate(45deg) skew(10deg, 10deg) !important;
+  box-shadow: 0 0 8px rgba(220, 240, 255, 0.9) !important;
+  pointer-events: none !important;
+  z-index: 9999 !important;
+  opacity: 0 !important;
+  animation: rain-drop-fall 3s cubic-bezier(.97,.03,.86,.12) infinite !important;
+}
+
+@keyframes rain-drop-fall {
+  0% {
+    bottom: 190px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    bottom: 64px;
+    opacity: 0.9;
+  }
+  100% {
+    bottom: 56px;
+    opacity: 0;
+  }
+}
+
+.per-page::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 34px !important;
+  width: 240px !important;
+  height: 64px !important;
+  margin-left: -120px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid rgba(235, 246, 255, 0.95) !important;
+  box-shadow: 0 0 14px rgba(205, 230, 255, 0.65) !important;
+  transform: scale(0.08, 0.08) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 9998 !important;
+  animation: rain-ripple-spread 3s ease-out infinite !important;
+}
+
+@keyframes rain-ripple-spread {
+  0% {
+    transform: scale(0.08, 0.08);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(0.32, 0.32);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.08, 1.08);
+    opacity: 0;
+  }
+}
+
+/* ⑤ 間の区切り線（<hr>）をすべて消す */
 hr {
   display: none !important;
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしのノート枠 */
+/* ⑥ 2レス目以降（#postList .post）：罫線なしのノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -90,7 +171,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 2レス目以降の付箋タイトル（1行コンパクト・元の枠上位置） */
+/* ⑦ 2レス目以降の付箋タイトル（1行コンパクト・元の枠上位置） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
@@ -135,8 +216,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（#r1 / .post.first）：見出しを隠して「編集中」の上に静止スクーターを配置 */
-#r1.post.first,
+/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを走らせる */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -150,9 +230,6 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-#r1 .post-head,
-#r1 .post-head *,
-#r1 .post-head br,
 .post.first .post-head,
 .post.first .post-head *,
 .post.first .post-head br {
@@ -164,7 +241,6 @@ body.board-black .post:not(.first) {
   padding: 0 !important;
 }
 
-#r1 .post-body,
 .post.first .post-body {
   position: relative !important;
   display: flex !important;
@@ -176,25 +252,40 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」の上に静止配置する透過スクーター */
-#r1 .post-body::before,
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 44px !important;
-  height: 36px !important;
-  margin: 0 auto 4px !important;
-  background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/7728-removebg-preview.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
-  animation: none !important;
+  width: 28px !important;
+  height: 12px !important;
+  margin: 0 auto 6px !important;
+  border-radius: 10px 14px 3px 5px !important;
+  background: #eef5ff !important;
+  box-shadow:
+    -8px 9px 0 -2px #eef5ff,
+    9px 9px 0 -2px #eef5ff,
+    0 0 10px rgba(215, 235, 255, 0.85) !important;
+  animation: scooter-run-top 3.4s ease-in-out infinite !important;
 }
 
-#r1 .post-body p.line-text,
+@keyframes scooter-run-top {
+  0% {
+    transform: translateX(-34px) translateY(0px);
+  }
+  25% {
+    transform: translateX(-17px) translateY(-2px);
+  }
+  50% {
+    transform: translateX(0px) translateY(0px);
+  }
+  75% {
+    transform: translateX(17px) translateY(-2px);
+  }
+  100% {
+    transform: translateX(34px) translateY(0px);
+  }
+}
+
 .post.first .post-body p.line-text {
   position: relative !important;
   margin: 0 auto !important;
@@ -216,7 +307,7 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* ⑧ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑨ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -264,7 +355,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑨ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
+/* ⑩ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -306,7 +397,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑩ 本文・操作ボタンの整頓 */
+/* ⑪ 本文・操作ボタンの整頓 */
 .post .post-body p.line-text {
   border: none !important;
   border-bottom: none !important;
