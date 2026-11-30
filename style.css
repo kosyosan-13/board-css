@@ -78,7 +78,7 @@ html::after {
   background: #ffffff !important;
   border-radius: 0% 100% 50% 50% / 0% 50% 50% 100% !important;
   transform: rotate(45deg) skew(10deg, 10deg) !important;
-  box-shadow: 0 0 8px rgba(220, 240, 255, 0.8) !important;
+  box-shadow: 0 0 8px rgba(220, 240, 255, 0.85) !important;
   pointer-events: none !important;
   z-index: 999 !important;
   opacity: 0 !important;
@@ -103,24 +103,26 @@ html::after {
   }
 }
 
-/* ⑤ ページ下部に広がる波紋（#board-footer::after で描画） */
-#board-footer {
+/* ⑤ ページ下部に広がる波紋（.per-page::after で描画して重なりを回避） */
+.per-page {
   position: relative;
 }
 
-#board-footer::after {
+.per-page::after {
   content: "" !important;
   display: block !important;
   position: fixed !important;
   left: 50% !important;
-  bottom: -14px !important;
-  width: 240px !important;
-  height: 80px !important;
-  margin-left: -120px !important;
+  bottom: 8px !important;
+  width: 220px !important;
+  height: 64px !important;
+  margin-left: -110px !important;
   border-radius: 50% !important;
-  border: 2px solid rgba(235, 246, 255, 0.85) !important;
-  box-shadow: 0 0 10px rgba(195, 225, 255, 0.35) !important;
-  transform: scale(0.05, 0.05) !important;
+  border: 2px solid rgba(235, 246, 255, 0.9) !important;
+  box-shadow:
+    0 0 12px rgba(205, 230, 255, 0.55),
+    inset 0 0 10px rgba(205, 230, 255, 0.35) !important;
+  transform: scale(0.08, 0.08) !important;
   opacity: 0 !important;
   pointer-events: none !important;
   z-index: 998 !important;
@@ -129,19 +131,19 @@ html::after {
 
 @keyframes rain-ripple-spread {
   0% {
-    transform: scale(0.05, 0.05);
-    opacity: 0;
-  }
-  78% {
     transform: scale(0.08, 0.08);
     opacity: 0;
   }
-  84% {
-    transform: scale(0.25, 0.25);
-    opacity: 0.9;
+  76% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  82% {
+    transform: scale(0.3, 0.3);
+    opacity: 0.95;
   }
   100% {
-    transform: scale(1, 1);
+    transform: scale(1.05, 1.05);
     opacity: 0;
   }
 }
