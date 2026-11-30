@@ -221,7 +221,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを走らせる */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを静止配置 */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -257,13 +257,13 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 透過を保ったままスクーター本体だけを白くして走らせる */
+/* 「編集中」のすぐ上に静止して置くスクーター */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 44px !important;
-  height: 44px !important;
+  width: 48px !important;
+  height: 48px !important;
   margin: 0 auto 4px !important;
   background-color: transparent !important;
   background-image: url("https://kosyosan-13.github.io/board-css/7728-300x300.jpg") !important;
@@ -271,25 +271,6 @@ body.board-black .post:not(.first) {
   background-position: center !important;
   background-size: contain !important;
   filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.8)) !important;
-  animation: scooter-run-top 3.6s ease-in-out infinite !important;
-}
-
-@keyframes scooter-run-top {
-  0% {
-    transform: translateX(-36px) translateY(0px);
-  }
-  25% {
-    transform: translateX(-18px) translateY(-2px);
-  }
-  50% {
-    transform: translateX(0px) translateY(0px);
-  }
-  75% {
-    transform: translateX(18px) translateY(-2px);
-  }
-  100% {
-    transform: translateX(36px) translateY(0px);
-  }
 }
 
 .post.first .post-body p.line-text {
