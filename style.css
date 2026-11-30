@@ -65,7 +65,12 @@ body.board-black::after {
   100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ ページ下部に落ちてくる雨粒（html::after） */
+/* ④ ページ下部に落ちてくる雨粒 */
+html {
+  position: relative;
+  min-height: 100%;
+}
+
 html::after {
   content: "" !important;
   display: block !important;
@@ -103,7 +108,7 @@ html::after {
   }
 }
 
-/* ⑤ ページ下部に広がる波紋（.per-page::after で描画して重なりを回避） */
+/* ⑤ ページ下部に広がる波紋 */
 .per-page {
   position: relative;
 }
@@ -173,7 +178,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑧ 2レス目以降の付箋タイトル（1行コンパクト） */
+/* ⑧ 2レス目以降の付箋タイトル（1行コンパクト・元の枠上位置） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
@@ -218,7 +223,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを表示 */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上に走るスクーターを表示 */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -245,22 +250,48 @@ body.board-black .post:not(.first) {
 
 .post.first .post-body {
   position: relative !important;
-  display: block !important;
-  padding: 8px 6px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 10px 6px !important;
+  overflow: visible !important;
 }
 
-/* 「編集中」の真上に置くスクーター */
+/* 「編集中」の上をトコトコ走るスクーター */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
-  width: 40px !important;
-  height: 40px !important;
-  margin: 0 auto 4px !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  background-image: url("https://github.com/kosyosan-13/board-css/blob/main/7728-300x300.jpg?raw=true") !important;
-  filter: invert(1) brightness(1.1) drop-shadow(0 0 6px rgba(210, 232, 255, 0.55)) !important;
+  flex: 0 0 auto !important;
+  width: 24px !important;
+  height: 11px !important;
+  margin: 0 auto 6px !important;
+  border-radius: 9px 12px 3px 5px !important;
+  background: #e8f1ff !important;
+  box-shadow:
+    -7px 8px 0 -2px #e8f1ff,
+    8px 8px 0 -2px #e8f1ff,
+    0 0 8px rgba(215, 235, 255, 0.8) !important;
+  animation: scooter-run-top 3.2s ease-in-out infinite !important;
+}
+
+@keyframes scooter-run-top {
+  0% {
+    transform: translateX(-32px) translateY(0px);
+  }
+  25% {
+    transform: translateX(-16px) translateY(-2px);
+  }
+  50% {
+    transform: translateX(0px) translateY(0px);
+  }
+  75% {
+    transform: translateX(16px) translateY(-2px);
+  }
+  100% {
+    transform: translateX(32px) translateY(0px);
+  }
 }
 
 .post.first .post-body p.line-text {
@@ -375,7 +406,6 @@ body.board-black .post:not(.first) {
 }
 
 /* ⑫ 本文・操作ボタンの整頓 */
-.post .post-body,
 .post .post-body p.line-text {
   border: none !important;
   border-bottom: none !important;
