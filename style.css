@@ -218,55 +218,100 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑨-2 1レス目（「編集中」のあたり）に走るスクーター */
-.post.first .post-body {
-  overflow: hidden !important;
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」と走るスクーターを表示 */
+.post.first {
+  position: relative !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 12px 18px !important;
+  margin: 14px auto 34px !important;
+  text-align: center !important;
+  overflow: visible !important;
 }
 
+.post.first .post-head,
+.post.first .post-head *,
+.post.first .post-head br {
+  display: none !important;
+  visibility: hidden !important;
+  font-size: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.post.first .post-body {
+  position: relative !important;
+  display: block !important;
+  overflow: hidden !important;
+  padding: 28px 6px 10px !important;
+}
+
+/* 「編集中」のあたりを横にトコトコ走るスクーター（CSS図形で確実に描画） */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
-  width: 34px !important;
-  height: 34px !important;
-  margin: 0 auto 6px !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg fill='%23e6f0ff' fill-opacity='0.88'%3E%3Ccircle cx='30' cy='76' r='13' fill='none' stroke='%23e6f0ff' stroke-width='6'/%3E%3Ccircle cx='82' cy='76' r='13' fill='none' stroke='%23e6f0ff' stroke-width='6'/%3E%3Cpath d='M16,60 Q22,42 40,42 L48,22 L34,22 L34,15 L56,15 L58,10 L65,10 L63,16 L71,18 L69,24 L56,22 L48,48 Q64,52 72,44 L96,44 Q104,44 106,62 L16,62 Z'/%3E%3Crect x='70' y='34' width='22' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E") !important;
-  filter: drop-shadow(0 0 6px rgba(210, 230, 255, 0.55)) !important;
-  animation: scooter-run 5.5s linear infinite !important;
+  position: relative !important;
+  width: 28px !important;
+  height: 12px !important;
+  margin: 0 auto 8px !important;
+  border-radius: 10px 14px 4px 6px !important;
+  background: rgba(232, 243, 255, 0.9) !important;
+  box-shadow:
+    -8px 9px 0 -2px rgba(232, 243, 255, 0.9),
+    10px 9px 0 -2px rgba(232, 243, 255, 0.9),
+    0 0 8px rgba(210, 232, 255, 0.65) !important;
+  animation: scooter-slide 4.5s linear infinite !important;
 }
 
-@keyframes scooter-run {
+@keyframes scooter-slide {
   0% {
-    transform: translateX(-130px) translateY(0px);
+    transform: translateX(-120px) translateY(0);
     opacity: 0;
   }
-  10% {
+  12% {
     opacity: 1;
   }
-  20% {
-    transform: translateX(-85px) translateY(-2px);
-  }
-  30% {
-    transform: translateX(-45px) translateY(0px);
-  }
-  40% {
-    transform: translateX(-5px) translateY(-2px);
+  25% {
+    transform: translateX(-60px) translateY(-2px);
   }
   50% {
-    transform: translateX(35px) translateY(0px);
+    transform: translateX(0px) translateY(0);
   }
-  60% {
-    transform: translateX(75px) translateY(-2px);
+  75% {
+    transform: translateX(60px) translateY(-2px);
   }
-  90% {
+  88% {
     opacity: 1;
   }
   100% {
-    transform: translateX(130px) translateY(0px);
+    transform: translateX(120px) translateY(0);
     opacity: 0;
   }
+}
+
+.post.first .post-body p.line-text {
+  position: relative !important;
+  margin: 0 auto !important;
+  padding: 2px 6px !important;
+  border: none !important;
+  background: transparent !important;
+  display: block !important;
+  color: #f4f8ff !important;
+  font-size: 15.5px !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.85 !important;
+  text-align: center !important;
+  text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
+}
+
+.post.first .post-actions {
+  margin-top: 10px !important;
+  font-size: 12px !important;
+  opacity: 0.75;
 }
 
 /* ⑩ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
