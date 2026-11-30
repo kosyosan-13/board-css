@@ -176,6 +176,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
+/* 「編集中」の上に走る透過スクーター */
 #r1 .post-body::before,
 .post.first .post-body::before {
   content: "" !important;
@@ -225,6 +226,12 @@ body.board-black .post:not(.first) {
   line-height: 1.85 !important;
   text-align: center !important;
   text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
+}
+
+.post.first .post-actions {
+  margin-top: 10px !important;
+  font-size: 12px !important;
+  opacity: 0.75;
 }
 
 /* ⑧ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
@@ -345,3 +352,6 @@ a:hover {
 article *, .post *, .res *, .entry *, .comment *, .item *, .thread-item *, .diary-entry * {
   text-decoration: none !important;
 }
+
+
+
