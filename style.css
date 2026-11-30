@@ -135,7 +135,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（#r1 / .post.first）：見出しを隠して「編集中」の上に透過スクーターを走らせる */
+/* ⑦ 1レス目（#r1 / .post.first）：見出しを隠して「編集中」の上に静止スクーターを配置 */
 #r1.post.first,
 .post.first {
   position: relative !important;
@@ -176,7 +176,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」の上に走る透過スクーター */
+/* 「編集中」の上に静止配置する透過スクーター */
 #r1 .post-body::before,
 .post.first .post-body::before {
   content: "" !important;
@@ -190,26 +190,8 @@ body.board-black .post:not(.first) {
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: contain !important;
-  filter: invert(1) brightness(0.95) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
-  animation: scooter-run-top 3.6s ease-in-out infinite !important;
-}
-
-@keyframes scooter-run-top {
-  0% {
-    transform: translateX(-36px) translateY(0px);
-  }
-  25% {
-    transform: translateX(-18px) translateY(-2px);
-  }
-  50% {
-    transform: translateX(0px) translateY(0px);
-  }
-  75% {
-    transform: translateX(18px) translateY(-2px);
-  }
-  100% {
-    transform: translateX(36px) translateY(0px);
-  }
+  filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
+  animation: none !important;
 }
 
 #r1 .post-body p.line-text,
@@ -352,19 +334,3 @@ a:hover {
 article *, .post *, .res *, .entry *, .comment *, .item *, .thread-item *, .diary-entry * {
   text-decoration: none !important;
 }
-
-/* テスト用：編集中の上に★が出るか確認 */
-.post.first .post-body::before {
-  content: "★" !important;
-  display: block !important;
-  width: auto !important;
-  height: auto !important;
-  background: none !important;
-  box-shadow: none !important;
-  filter: none !important;
-  color: #ffffff !important;
-  font-size: 16px !important;
-  animation: none !important;
-}
-
-
