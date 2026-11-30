@@ -135,7 +135,8 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（.post.first）：見出しを隠して「編集中」の上に透過スクーターを走らせる */
+/* ⑦ 1レス目（#r1 / .post.first）：見出しを隠して「編集中」の上に透過スクーターを走らせる */
+#r1.post.first,
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -149,6 +150,9 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
+#r1 .post-head,
+#r1 .post-head *,
+#r1 .post-head br,
 .post.first .post-head,
 .post.first .post-head *,
 .post.first .post-head br {
@@ -160,6 +164,7 @@ body.board-black .post:not(.first) {
   padding: 0 !important;
 }
 
+#r1 .post-body,
 .post.first .post-body {
   position: relative !important;
   display: flex !important;
@@ -171,7 +176,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」の上に走る透過スクーター */
+#r1 .post-body::before,
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
@@ -206,6 +211,7 @@ body.board-black .post:not(.first) {
   }
 }
 
+#r1 .post-body p.line-text,
 .post.first .post-body p.line-text {
   position: relative !important;
   margin: 0 auto !important;
@@ -219,12 +225,6 @@ body.board-black .post:not(.first) {
   line-height: 1.85 !important;
   text-align: center !important;
   text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
-}
-
-.post.first .post-actions {
-  margin-top: 10px !important;
-  font-size: 12px !important;
-  opacity: 0.75;
 }
 
 /* ⑧ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
