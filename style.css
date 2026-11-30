@@ -1,28 +1,31 @@
 /* ① フォントの読み込み（Klee One） */
 @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
 
-/* 全体をKlee Oneに統一 */
-html, body, body *, input, textarea, select, button, a {
+/* 全体をKlee Oneに強制統一 */
+html, body, body *, input, textarea, select, button, a, span, p, div {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
 }
 
-/* ② 宵闇の深いネイビー背景＋星屑＋右上のぼんやりした月 */
+/* ② 宵闇の深いネイビー背景＋星屑＋右上のぼんやりした銀月 */
 body.board-black {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
   background:
+    /* 右上のぼんやりした銀月 */
     radial-gradient(circle at 86% 12%,
       rgba(245, 249, 255, 0.42) 0px,
       rgba(215, 230, 255, 0.20) 36px,
       rgba(175, 205, 255, 0.08) 95px,
       transparent 170px
     ),
+    /* 星屑 */
     radial-gradient(1.5px 1.5px at 15% 20%, rgba(255, 255, 255, 0.75), transparent),
     radial-gradient(1px 1px at 72% 18%, rgba(255, 255, 255, 0.6), transparent),
     radial-gradient(2px 2px at 65% 45%, rgba(220, 235, 255, 0.7), transparent),
     radial-gradient(1px 1px at 25% 70%, rgba(255, 255, 255, 0.55), transparent),
     radial-gradient(1.5px 1.5px at 88% 78%, rgba(255, 255, 255, 0.65), transparent),
+    /* 宵闇グラデーション */
     linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%) !important;
   background-color: #08122b !important;
   color: #eef3ff !important;
@@ -82,9 +85,9 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 投稿ブロック（2レス目以降）：ノート横線＋手書き風の囲い */
-article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
-  position: relative;
+/* ⑤ 2レス目以降の投稿ブロック：ノート横線＋手書き風の囲い */
+#postList .post {
+  position: relative !important;
   background-color: #0d121f !important;
   background-image: repeating-linear-gradient(
     to bottom,
@@ -93,144 +96,136 @@ article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
     rgba(195, 218, 255, 0.16) 27px,
     rgba(195, 218, 255, 0.16) 28px
   ) !important;
-  color: #f2f5fa;
+  color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
-  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
-  padding: 52px 20px 26px 20px;
-  margin: 44px 0;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
+  padding: 46px 20px 24px 20px !important;
+  margin: 42px 0 !important;
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.15);
+    0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 付箋タイトル：二段折り返しを防いでコンパクトな1行付箋にする */
-.post .post-head,
-article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
-.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
-.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
-.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
+/* ⑥ 2レス目以降の付箋タイトル（番号と名前を1行にまとめる） */
+#postList .post .post-head {
   position: absolute !important;
-  top: -12px !important;
-  left: 8px !important;
+  top: -13px !important;
+  left: 10px !important;
   width: auto !important;
-  max-width: calc(100% - 24px) !important;
-  height: auto !important;
-  min-height: 0 !important;
+  max-width: calc(100% - 28px) !important;
   display: inline-block !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   margin: 0 !important;
-  padding: 3px 10px !important;
-  font-size: 11.5px !important;
-  line-height: 1.35 !important;
-  font-weight: 600;
+  padding: 3px 12px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
   color: #141c30 !important;
   background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%) !important;
   border-left: 4px solid #84a7db !important;
-  border-radius: 2px 6px 6px 2px;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  border-radius: 2px 6px 6px 2px !important;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
   transform: rotate(-2deg);
   z-index: 2;
 }
 
-.post .post-head *,
-article h2 *, article h3 *, article h4 *, article .subject *,
-.post h2 *, .post h3 *, .post h4 *, .post .subject *,
-.res h2 *, .res h3 *, .res h4 *, .res .subject *,
-.entry h2 *, .entry h3 *, .entry h4 *, .entry .subject * {
+/* 付箋の中の改行（<br>）と日時を隠して、タイトルだけを1行にスッキリ収める */
+#postList .post .post-head br,
+#postList .post .post-head .time {
+  display: none !important;
+}
+
+#postList .post .post-head .post-no,
+#postList .post .post-head .name {
   display: inline !important;
   white-space: nowrap !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 1.35 !important;
   background: none !important;
   box-shadow: none !important;
   color: #141c30 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-/* ⑦ 1レス目（見出しエリア）：枠なし・横長の月なし・夜の海＋靴の足跡 */
-.post:first-of-type,
-article:first-of-type {
+/* ⑦ 1レス目（#r1 / 見出しエリア）：枠も背景も完全に消して、靴の足跡だけそっと浮かせる */
+#r1,
+.post.first {
   position: relative !important;
-  background: transparent !important;
+  background: none !important;
+  background-color: transparent !important;
   background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 16px 10px 28px !important;
-  margin: 12px auto 36px !important;
+  padding: 16px 10px 10px !important;
+  margin: 10px auto 34px !important;
   text-align: center !important;
   overflow: visible !important;
 }
 
-.post:first-of-type .post-head,
-.post:first-of-type .time {
+/* 1レス目の番号・名前・日時は見出し風の演出のため非表示（残したい場合はこの3行を削除） */
+#r1 .post-head {
   display: none !important;
 }
 
-.post:first-of-type .post-body,
-.post:first-of-type .post-body p.line-text {
+#r1 .post-body,
+#r1 .post-body p.line-text {
   position: relative !important;
   width: auto !important;
   height: auto !important;
-  max-width: 100% !important;
-  margin: 0 auto 10px !important;
+  margin: 0 auto 8px !important;
   padding: 0 !important;
   border: none !important;
-  border-radius: 0 !important;
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
-  display: block !important;
   color: #eef3ff !important;
-  line-height: 1.85 !important;
-  font-weight: 400 !important;
-  text-shadow: none !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+  text-align: center !important;
 }
 
-.post:first-of-type .post-actions {
-  margin-top: 12px !important;
+#r1 .post-actions {
+  margin-top: 8px !important;
   font-size: 12px !important;
-  opacity: 0.75;
+  opacity: 0.7;
+  text-align: center !important;
 }
 
-.post:first-of-type::after {
+/* 枠なしの透明な空間に、うっすらと砂浜を歩く「靴の足跡」を描画 */
+#r1::after {
   content: "";
   display: block;
-  width: 100%;
-  max-width: 480px;
-  height: 125px;
-  margin: 10px auto 0;
-  border-radius: 16px;
-  background:
-    /* 靴の足跡（前足部＋かかと＋土踏まずのくびれをSVGで描画） */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cg fill='%23dceaff'%3E%3C!-- 手前・左足 --%3E%3Cg transform='translate(92, 76) rotate(-14)'%3E%3Cellipse cx='0' cy='-7' rx='5.2' ry='6.2' fill-opacity='0.14'/%3E%3Cellipse cx='0.5' cy='4.5' rx='3.8' ry='4.6' fill-opacity='0.13'/%3E%3C/g%3E%3C!-- 手前・右足 --%3E%3Cg transform='translate(114, 65) rotate(-10)'%3E%3Cellipse cx='0' cy='-6.5' rx='4.8' ry='5.8' fill-opacity='0.12'/%3E%3Cellipse cx='0.5' cy='4' rx='3.5' ry='4.2' fill-opacity='0.11'/%3E%3C/g%3E%3C!-- 奥・左足 --%3E%3Cg transform='translate(103, 52) rotate(-12)'%3E%3Cellipse cx='0' cy='-5.8' rx='4.2' ry='5' fill-opacity='0.09'/%3E%3Cellipse cx='0.5' cy='3.5' rx='3.1' ry='3.7' fill-opacity='0.08'/%3E%3C/g%3E%3C!-- さらに奥・右足 --%3E%3Cg transform='translate(120, 42) rotate(-8)'%3E%3Cellipse cx='0' cy='-5' rx='3.6' ry='4.3' fill-opacity='0.06'/%3E%3Cellipse cx='0.5' cy='3' rx='2.7' ry='3.2' fill-opacity='0.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center 68% / 240px 110px no-repeat,
-    /* 波打ち際のうっすらした光 */
-    radial-gradient(ellipse 105% 10px at 50% 48%, rgba(220, 238, 255, 0.16) 45%, transparent 65%),
-    /* 夜海〜砂浜のグラデーション */
-    linear-gradient(
-      180deg,
-      rgba(14, 34, 72, 0.50) 0%,
-      rgba(22, 54, 102, 0.40) 46%,
-      rgba(155, 168, 192, 0.14) 54%,
-      rgba(195, 204, 222, 0.18) 100%
-    );
-  box-shadow: none !important;
-  position: relative;
-  z-index: 1;
-}
-
-/* ⑧ 日時・本文・操作ボタンの整頓 */
-.post .time {
-  display: block;
-  margin-top: 4px;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: rgba(215, 228, 255, 0.72) !important;
+  width: 220px;
+  height: 75px;
+  margin: 12px auto 0 !important;
+  background-color: transparent !important;
   border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  /* 左足・右足の靴跡（つま先＋土踏まずのくびれ＋かかと）をグラデーションで表現 */
+  background-image:
+    /* 1歩目（手前・左足） */
+    radial-gradient(ellipse 5.5px 7px at 36% 74%, rgba(220, 235, 255, 0.22) 60%, transparent 72%),
+    radial-gradient(ellipse 3.2px 3.5px at 36.8% 82%, rgba(220, 235, 255, 0.14) 55%, transparent 70%),
+    radial-gradient(ellipse 4px 5px at 37.5% 89%, rgba(220, 235, 255, 0.20) 60%, transparent 72%),
+    /* 2歩目（少し前・右足） */
+    radial-gradient(ellipse 5px 6.5px at 51% 56%, rgba(220, 235, 255, 0.18) 60%, transparent 72%),
+    radial-gradient(ellipse 3px 3.2px at 51.5% 63.5%, rgba(220, 235, 255, 0.11) 55%, transparent 70%),
+    radial-gradient(ellipse 3.7px 4.6px at 52% 70%, rgba(220, 235, 255, 0.16) 60%, transparent 72%),
+    /* 3歩目（奥・左足） */
+    radial-gradient(ellipse 4.4px 5.6px at 44% 38%, rgba(220, 235, 255, 0.13) 60%, transparent 72%),
+    radial-gradient(ellipse 2.6px 2.8px at 44.5% 44.5%, rgba(220, 235, 255, 0.08) 55%, transparent 70%),
+    radial-gradient(ellipse 3.3px 4px at 45% 50%, rgba(220, 235, 255, 0.12) 60%, transparent 72%),
+    /* 4歩目（いちばん奥・右足） */
+    radial-gradient(ellipse 3.8px 4.8px at 57% 22%, rgba(220, 235, 255, 0.09) 60%, transparent 72%),
+    radial-gradient(ellipse 2.8px 3.4px at 57.8% 32%, rgba(220, 235, 255, 0.08) 60%, transparent 72%);
+  background-repeat: no-repeat !important;
+  pointer-events: none;
 }
 
+/* ⑧ 本文エリア・操作ボタン・リンク */
 .post .post-body,
 .post .post-body p.line-text {
   border: none !important;
@@ -239,15 +234,15 @@ article:first-of-type {
   background: transparent !important;
 }
 
-.post .post-body p.line-text {
-  margin: 8px 0 14px;
-  line-height: 28px;
+#postList .post .post-body p.line-text {
+  margin: 6px 0 12px !important;
+  line-height: 28px !important;
 }
 
 .post .post-actions {
-  margin-top: 14px;
-  font-size: 13px;
-  color: rgba(215, 228, 255, 0.8);
+  margin-top: 14px !important;
+  font-size: 13px !important;
+  color: rgba(215, 228, 255, 0.8) !important;
 }
 
 a {
@@ -258,6 +253,6 @@ a:hover {
   color: #e0edff;
 }
 
-article *, .post *, .res *, .entry *, .comment *, .item *, .thread-item *, .diary-entry * {
+.post *, .foot *, .btn-spacing * {
   text-decoration: none !important;
 }
