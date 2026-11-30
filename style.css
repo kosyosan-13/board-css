@@ -178,19 +178,15 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上に7728.pngを表示 */
+/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーター図形を表示 */
 .post.first {
   position: relative !important;
-  background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/7728.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center 12px !important;
-  background-size: 52px 52px !important;
-  filter: invert(1) contrast(1.25) !important;
+  background: transparent !important;
+  background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 72px 12px 18px !important;
+  padding: 16px 12px 18px !important;
   margin: 14px auto 34px !important;
   text-align: center !important;
   overflow: visible !important;
@@ -209,7 +205,7 @@ body.board-black .post:not(.first) {
 
 .post.first .post-body {
   position: relative !important;
-  padding: 6px !important;
+  padding: 10px 6px !important;
   overflow: visible !important;
 }
 
@@ -219,12 +215,27 @@ body.board-black .post:not(.first) {
   padding: 2px 6px !important;
   border: none !important;
   background: transparent !important;
-  display: block !important;
-  color: #0b1326 !important;
+  display: inline-block !important;
+  color: #f4f8ff !important;
   font-size: 15.5px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
+  text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
+}
+
+.post.first .post-body p.line-text::before {
+  content: "" !important;
+  display: block !important;
+  width: 28px !important;
+  height: 12px !important;
+  margin: 0 auto 8px !important;
+  border-radius: 10px 12px 3px 5px !important;
+  background: #e8f1ff !important;
+  box-shadow:
+    -8px 8px 0 -2px #e8f1ff,
+    9px 8px 0 -2px #e8f1ff,
+    0 0 8px rgba(215, 235, 255, 0.8) !important;
 }
 
 .post.first .post-actions {
