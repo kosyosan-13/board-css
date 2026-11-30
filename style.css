@@ -249,7 +249,7 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」のすぐ上に🛵（モノクロ風・静止）を置く */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」のすぐ上に🛵（銀〜グレー系モノクロ・静止）を置く */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -285,7 +285,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」のすぐ上の🛵（より落ち着いたモノクロ風・静止） */
+/* 「編集中」のすぐ上の🛵（銀〜グレー系の落ち着いたモノクロ・静止） */
 .post.first .post-body::before {
   content: "🛵" !important;
   display: block !important;
@@ -296,10 +296,10 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
   border-radius: 0 !important;
   transform: none !important;
-  font-size: 15px !important;
+  font-size: 16px !important;
   line-height: 1.2 !important;
-  opacity: 0.78 !important;
-  filter: grayscale(100%) contrast(165%) brightness(1.35) drop-shadow(0 0 4px rgba(215, 235, 255, 0.35)) !important;
+  opacity: 0.9 !important;
+  filter: grayscale(100%) contrast(115%) brightness(0.96) drop-shadow(0 0 5px rgba(200, 220, 245, 0.25)) !important;
   animation: none !important;
 }
 
