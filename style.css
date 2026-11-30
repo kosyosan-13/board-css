@@ -221,7 +221,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを静止配置 */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にPNGスクーターを静止配置 */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -257,7 +257,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」のすぐ上に静止して置くスクーター */
+/* 「編集中」のすぐ上に静止して置く透過PNGスクーター（白く染める） */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
@@ -266,7 +266,7 @@ body.board-black .post:not(.first) {
   height: 48px !important;
   margin: 0 auto 4px !important;
   background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/7728-300x300.jpg") !important;
+  background-image: url("https://kosyosan-13.github.io/board-css/7728.png") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: contain !important;
