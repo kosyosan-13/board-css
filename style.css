@@ -90,7 +90,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ノート内側（.post-body）：水の色はつけず、水位の線だけが上がって緩やかに波打つ */
+/* ノート内側（.post-body）：しずく型の水滴が落ちて、水位の線だけが上がって緩やかに波打つ */
 body.board-black #postList .post .post-body,
 body.board-black .post:not(.first) .post-body {
   position: relative !important;
@@ -99,6 +99,7 @@ body.board-black .post:not(.first) .post-body {
   margin-top: 4px !important;
   background-color: transparent !important;
   background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20' viewBox='0 0 14 20'%3E%3Cpath d='M7 1.5 C7 1.5 1.5 9.2 1.5 13.2 A5.5 5.5 0 0 0 12.5 13.2 C12.5 9.2 7 1.5 7 1.5 Z' fill='rgba(225,242,255,0.55)' stroke='rgba(240,248,255,0.75)' stroke-width='0.9'/%3E%3C/svg%3E"),
     linear-gradient(
       178deg,
       transparent 0%,
@@ -108,7 +109,10 @@ body.board-black .post:not(.first) .post-body {
       transparent calc(101.4% - var(--water-h, 55%)),
       transparent 100%
     ) !important;
-  animation: water-line-rise-and-ripple 12s ease-in-out infinite !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-size: 12px 17px, 100% 100% !important;
+  background-position: 74% var(--drop-pos, -24px), 0 0 !important;
+  animation: drop-and-water-line 12s ease-in-out infinite !important;
 }
 
 @property --water-h {
@@ -117,26 +121,43 @@ body.board-black .post:not(.first) .post-body {
   initial-value: 55%;
 }
 
-@keyframes water-line-rise-and-ripple {
+@property --drop-pos {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -24px;
+}
+
+@keyframes drop-and-water-line {
   0% {
+    --drop-pos: -24px;
     --water-h: 0%;
   }
+  12% {
+    --drop-pos: 42px;
+    --water-h: 14%;
+  }
   22% {
+    --drop-pos: 96px;
     --water-h: 55%;
   }
   40% {
+    --drop-pos: -24px;
     --water-h: 51%;
   }
   58% {
+    --drop-pos: -24px;
     --water-h: 58%;
   }
   76% {
+    --drop-pos: -24px;
     --water-h: 52%;
   }
   92% {
+    --drop-pos: -24px;
     --water-h: 57%;
   }
   100% {
+    --drop-pos: -24px;
     --water-h: 55%;
   }
 }
