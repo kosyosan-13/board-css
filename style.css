@@ -178,15 +178,19 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上に7728.pngを静止配置 */
+/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上に7728.pngを表示 */
 .post.first {
   position: relative !important;
-  background: transparent !important;
-  background-image: none !important;
+  background-color: transparent !important;
+  background-image: url("https://kosyosan-13.github.io/board-css/7728.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center 12px !important;
+  background-size: 52px 52px !important;
+  filter: invert(1) contrast(1.25) !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 16px 12px 18px !important;
+  padding: 72px 12px 18px !important;
   margin: 14px auto 34px !important;
   text-align: center !important;
   overflow: visible !important;
@@ -205,44 +209,22 @@ body.board-black .post:not(.first) {
 
 .post.first .post-body {
   position: relative !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  padding: 10px 6px !important;
+  padding: 6px !important;
   overflow: visible !important;
-}
-
-.post.first .post-body::before {
-  content: "" !important;
-  display: block !important;
-  order: -1 !important;
-  width: 56px !important;
-  height: 56px !important;
-  margin: 0 auto 4px !important;
-  background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/7728.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  filter: invert(1) contrast(1.25) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
 }
 
 .post.first .post-body p.line-text {
   position: relative !important;
-  order: 0 !important;
   margin: 0 auto !important;
   padding: 2px 6px !important;
   border: none !important;
   background: transparent !important;
   display: block !important;
-  color: #f4f8ff !important;
+  color: #0b1326 !important;
   font-size: 15.5px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
-  text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
 }
 
 .post.first .post-actions {
