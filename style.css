@@ -1,9 +1,13 @@
 /* ① フォントの読み込み（Klee One） */
 @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
 
-/* 全体をKlee Oneに統一 */
+/* 全体をKlee Oneに統一＋基本文字サイズを少し大きめに */
 html, body, body *, input, textarea, select, button, a {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
+}
+
+body.board-black {
+  font-size: 16px !important;
 }
 
 /* ② 宵闇の深いネイビー背景＋星屑＋右上のぼんやりした月 */
@@ -160,6 +164,7 @@ body.board-black .post:not(.first) {
   background-color: rgba(13, 18, 31, 0.85) !important;
   background-image: none !important;
   color: #f2f5fa !important;
+  font-size: 16px !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
   border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
   padding: 46px 20px 24px 20px !important;
@@ -187,7 +192,7 @@ body.board-black .post:not(.first) {
   text-overflow: ellipsis !important;
   margin: 0 !important;
   padding: 3px 10px !important;
-  font-size: 11.5px !important;
+  font-size: 13px !important;
   line-height: 1.35 !important;
   font-weight: 600 !important;
   color: #141c30 !important;
@@ -197,11 +202,6 @@ body.board-black .post:not(.first) {
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
   transform: rotate(-2deg) !important;
   z-index: 2 !important;
-}
-
-#postList .post .post-head .time,
-.post:not(.first) .post-head .time {
-  display: none !important;
 }
 
 #postList .post .post-head *,
@@ -216,7 +216,22 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを走らせる */
+/* 日付時間は付箋から外して、ノート枠の右下（操作ボタンの左横）に配置 */
+#postList .post .post-head .time,
+.post:not(.first) .post-head .time {
+  position: static !important;
+  display: inline-block !important;
+  margin-right: 4px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: rgba(205, 222, 250, 0.72) !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ⑧ 1レス目（.post.first）：見出しを隠して「編集中」の上に静止スクーターシルエットを配置 */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -252,39 +267,24 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」の上に走るスクーター画像（透過PNG対応） */
+/* 「編集中」の上に置く静止スクーターシルエット（CSS図形版） */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 44px !important;
-  height: 44px !important;
-  margin: 0 auto 4px !important;
-  background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/7728-removebg-preview.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  filter: invert(1) brightness(1.1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
-  animation: scooter-run-top 3.4s ease-in-out infinite !important;
-}
-
-@keyframes scooter-run-top {
-  0% {
-    transform: translateX(-34px) translateY(0px);
-  }
-  25% {
-    transform: translateX(-17px) translateY(-2px);
-  }
-  50% {
-    transform: translateX(0px) translateY(0px);
-  }
-  75% {
-    transform: translateX(17px) translateY(-2px);
-  }
-  100% {
-    transform: translateX(34px) translateY(0px);
-  }
+  width: 28px !important;
+  height: 10px !important;
+  margin: 10px auto 16px !important;
+  border-radius: 10px 14px 3px 6px !important;
+  background: #eef5ff !important;
+  box-shadow:
+    -9px 9px 0 -2px #eef5ff,
+    10px 9px 0 -2px #eef5ff,
+    7px -7px 0 -4px #eef5ff,
+    5px -10px 0 -4px #eef5ff,
+    0 0 8px rgba(215, 235, 255, 0.75) !important;
+  transform: none !important;
+  animation: none !important;
 }
 
 .post.first .post-body p.line-text {
@@ -295,7 +295,7 @@ body.board-black .post:not(.first) {
   background: transparent !important;
   display: block !important;
   color: #f4f8ff !important;
-  font-size: 15.5px !important;
+  font-size: 17.5px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
@@ -304,20 +304,21 @@ body.board-black .post:not(.first) {
 
 .post.first .post-actions {
   margin-top: 10px !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
   opacity: 0.75;
 }
 
-/* ⑨ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑨ ナビゲーション：左端に配置＋文字・記号を少し大きめに調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   align-items: center !important;
   gap: 6px !important;
   margin: 14px 0 !important;
-  font-size: 12px !important;
-  color: rgba(215, 230, 255, 0.62) !important;
+  font-size: 14px !important;
+  text-align: left !important;
+  color: rgba(215, 230, 255, 0.72) !important;
 }
 
 .btn-spacing a {
@@ -325,8 +326,8 @@ body.board-black .post:not(.first) {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 20px !important;
-  height: 20px !important;
+  min-width: 22px !important;
+  height: 22px !important;
   font-size: 0 !important;
   text-decoration: none !important;
   color: transparent !important;
@@ -334,10 +335,10 @@ body.board-black .post:not(.first) {
 
 .btn-spacing a::before {
   font-family: "Klee One", sans-serif !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
   line-height: 1 !important;
-  color: rgba(230, 239, 255, 0.9) !important;
+  color: rgba(230, 239, 255, 0.92) !important;
   text-shadow: 0 0 6px rgba(195, 220, 255, 0.25) !important;
 }
 
@@ -349,14 +350,57 @@ body.board-black .post:not(.first) {
 }
 .btn-spacing a[href*="/write"]::before {
   content: "✎" !important;
-  font-size: 11.5px !important;
+  font-size: 13.5px !important;
 }
 .btn-spacing a[href*="/search"]::before {
   content: "⚲" !important;
-  font-size: 11.5px !important;
+  font-size: 13.5px !important;
 }
 
-/* ⑩ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
+/* ⑩ ノート枠の右下（×や✎の左横）に日付時間を並べ、操作ボタンを白黒記号化 */
+#postList .post .post-actions,
+.post:not(.first) .post-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+  font-size: 0 !important;
+  line-height: 1.2 !important;
+  color: transparent !important;
+}
+
+/* ノート枠内の日付時間（.post-head .time を右下へ移動） */
+#postList .post:has(.post-actions) .post-head .time,
+.post:not(.first):has(.post-actions) .post-head .time {
+  position: relative !important;
+  z-index: 5 !important;
+  float: right !important;
+  clear: both !important;
+  margin-top: 12px !important;
+  margin-right: 78px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  color: rgba(205, 222, 250, 0.72) !important;
+}
+
+/* :has() 非対応環境向けの保険 */
+@supports not selector(:has(*)) {
+  #postList .post .post-head .time,
+  .post:not(.first) .post-head .time {
+    position: absolute !important;
+    right: 88px !important;
+    bottom: 24px !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    color: rgba(205, 222, 250, 0.72) !important;
+    z-index: 5 !important;
+  }
+}
+
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -373,15 +417,15 @@ body.board-black .post:not(.first) {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 18px !important;
-  height: 18px !important;
+  min-width: 20px !important;
+  height: 20px !important;
 }
 
 .post-actions a::before {
   font-family: "Klee One", sans-serif !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   line-height: 1 !important;
-  color: rgba(225, 238, 255, 0.85) !important;
+  color: rgba(225, 238, 255, 0.88) !important;
 }
 
 .post-actions a.edit::before {
@@ -390,12 +434,12 @@ body.board-black .post:not(.first) {
 
 .post-actions a.delete::before {
   content: "✕" !important;
-  font-size: 11px !important;
+  font-size: 13px !important;
 }
 
 .post-actions a[href*="thread-setting"]::before {
   content: "❖" !important;
-  font-size: 11.5px !important;
+  font-size: 13.5px !important;
 }
 
 /* ⑪ 本文・操作ボタンの整頓 */
@@ -408,7 +452,8 @@ body.board-black .post:not(.first) {
 
 #postList .post .post-body p.line-text {
   margin: 8px 0 14px;
-  line-height: 28px;
+  font-size: 16px !important;
+  line-height: 30px;
 }
 
 #postList .post .post-actions {
