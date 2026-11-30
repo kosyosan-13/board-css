@@ -249,7 +249,7 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」のすぐ上に🛵の白黒バージョンを置く */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」のすぐ上に🛵（モノクロ風・静止）を置く */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -285,7 +285,7 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」のすぐ上の🛵（白黒風・静止） */
+/* 「編集中」のすぐ上の🛵（より落ち着いたモノクロ風・静止） */
 .post.first .post-body::before {
   content: "🛵" !important;
   display: block !important;
@@ -296,9 +296,10 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
   border-radius: 0 !important;
   transform: none !important;
-  font-size: 16px !important;
+  font-size: 15px !important;
   line-height: 1.2 !important;
-  filter: grayscale(1) contrast(1.25) brightness(1.2) drop-shadow(0 0 6px rgba(215, 235, 255, 0.45)) !important;
+  opacity: 0.78 !important;
+  filter: grayscale(100%) contrast(165%) brightness(1.35) drop-shadow(0 0 4px rgba(215, 235, 255, 0.35)) !important;
   animation: none !important;
 }
 
@@ -323,14 +324,15 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* ⑩ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑩ ナビゲーション：左寄せ＋小さめの白黒記号・文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   align-items: center !important;
   gap: 6px !important;
   margin: 14px 0 !important;
+  padding-left: 2px !important;
   font-size: 12px !important;
   color: rgba(215, 230, 255, 0.62) !important;
 }
