@@ -118,15 +118,13 @@ html::after {
   display: block !important;
   position: fixed !important;
   left: 50% !important;
-  bottom: 34px !important;
+  bottom: 40px !important;
   width: 240px !important;
-  height: 68px !important;
+  height: 64px !important;
   margin-left: -120px !important;
   border-radius: 50% !important;
   border: 2.5px solid rgba(235, 246, 255, 0.95) !important;
-  box-shadow:
-    0 0 14px rgba(205, 230, 255, 0.65),
-    inset 0 0 12px rgba(205, 230, 255, 0.4) !important;
+  box-shadow: 0 0 14px rgba(205, 230, 255, 0.7) !important;
   transform: scale(0.08, 0.08) !important;
   opacity: 0 !important;
   pointer-events: none !important;
@@ -259,20 +257,20 @@ body.board-black .post:not(.first) {
   overflow: visible !important;
 }
 
-/* 「編集中」の上に走るスクーター画像（7728.png） */
+/* 透過を保ったままスクーター本体だけを白くして走らせる */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
   width: 44px !important;
-  height: 36px !important;
+  height: 44px !important;
   margin: 0 auto 4px !important;
   background-color: transparent !important;
-  background-image: url("https://raw.githubusercontent.com/kosyosan-13/board-css/refs/heads/main/7728.png") !important;
+  background-image: url("https://kosyosan-13.github.io/board-css/7728-300x300.jpg") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: contain !important;
-  filter: invert(1) contrast(1.2) drop-shadow(0 0 6px rgba(215, 235, 255, 0.75)) !important;
+  filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(215, 235, 255, 0.8)) !important;
   animation: scooter-run-top 3.6s ease-in-out infinite !important;
 }
 
