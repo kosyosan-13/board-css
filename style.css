@@ -139,7 +139,7 @@ hr {
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（.post.first）：名前・番号・日時は非表示、枠なし・演出なし */
+/* ⑦ 1レス目（.post.first）：星と細線で飾る見出しエリア */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -147,8 +147,8 @@ hr {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 12px 10px 18px !important;
-  margin: 10px auto 32px !important;
+  padding: 16px 12px 18px !important;
+  margin: 14px auto 34px !important;
   text-align: center !important;
   overflow: visible !important;
 }
@@ -157,11 +157,44 @@ hr {
 .post.first .post-head .name,
 .post.first .post-head a.post-no,
 .post.first .post-head .time,
-.post.first .post-head br,
-.post.first::before,
-.post.first::after {
+.post.first .post-head br {
   display: none !important;
-  content: none !important;
+}
+
+.post.first::before {
+  content: "✦" !important;
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto 8px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  color: rgba(225, 238, 255, 0.72) !important;
+  text-shadow: 0 0 8px rgba(210, 230, 255, 0.65) !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  clip-path: none !important;
+}
+
+.post.first::after {
+  content: "" !important;
+  display: block !important;
+  position: static !important;
+  width: min(72%, 260px) !important;
+  height: 1px !important;
+  margin: 12px auto 0 !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(215, 232, 255, 0.45) 50%,
+    transparent 100%
+  ) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .post.first .post-body,
@@ -170,26 +203,91 @@ hr {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
-  margin: 0 auto 8px !important;
-  padding: 0 !important;
+  margin: 0 auto !important;
+  padding: 2px 6px !important;
   border: none !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
   display: block !important;
-  color: rgba(238, 243, 255, 0.9) !important;
+  color: #f4f8ff !important;
+  font-size: 15.5px !important;
+  letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
+  text-shadow: 0 0 14px rgba(195, 220, 255, 0.28) !important;
 }
 
 .post.first .post-actions {
-  margin-top: 8px !important;
+  margin-top: 10px !important;
   font-size: 12px !important;
-  opacity: 0.72;
+  opacity: 0.7;
 }
 
-/* ⑧ 本文・操作ボタンの整頓 */
+/* ⑧ ナビゲーション（▼|前|次|最初|最後|書き込み|検索）を絵文字・記号風に */
+.btn-spacing {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 14px 0 !important;
+  font-size: 0 !important; /* 元の「|」や文字を隠す */
+  color: transparent !important;
+}
+
+.btn-spacing a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  font-size: 0 !important;
+  text-decoration: none !important;
+  color: transparent !important;
+}
+
+.btn-spacing a::before {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #dceaff !important;
+  text-shadow: 0 0 8px rgba(195, 220, 255, 0.35) !important;
+}
+
+/* 上下移動（▼ / ▲） */
+.btn-spacing a[href="#btm"]::before {
+  content: "⬇" !important;
+}
+.btn-spacing a[href="#top"]::before {
+  content: "⬆" !important;
+}
+
+/* 前・次・最初・最後・書き込み・検索（URLのパターンで判定） */
+.btn-spacing a[href*="prev"]::before,
+.btn-spacing a[href*="before"]::before {
+  content: "◀" !important;
+}
+.btn-spacing a[href*="next"]::before,
+.btn-spacing a[href*="after"]::before {
+  content: "▶" !important;
+}
+.btn-spacing a[href*="first"]::before,
+.btn-spacing a[href*="top"]::before:not([href="#top"]) {
+  content: "⏮" !important;
+}
+.btn-spacing a[href*="last"]::before,
+.btn-spacing a[href*="end"]::before {
+  content: "⏭" !important;
+}
+.btn-spacing a[href*="/write"]::before {
+  content: "✍️" !important;
+}
+.btn-spacing a[href*="/search"]::before {
+  content: "🔍" !important;
+}
+
+/* ⑨ 本文・操作ボタンの整頓 */
 .post .post-body,
 .post .post-body p.line-text {
   border: none !important;
