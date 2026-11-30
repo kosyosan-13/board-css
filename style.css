@@ -28,7 +28,7 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 110px;
+  padding: 20px 14px 130px;
 }
 
 /* ③ 背景の流れ星 */
@@ -65,39 +65,94 @@ body.board-black::after {
   100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ ページ下部に歩く足跡（左右交互に並んだ小さな足跡が歩いていく） */
+/* ④ ページ下部に落ちてくる雨粒（html::after） */
 html::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  height: 54px;
-  pointer-events: none;
-  z-index: 1;
-  background-repeat: repeat-x;
-  background-position: 0px center;
-  background-size: 160px 54px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='54' viewBox='0 0 160 54'%3E%3Cg fill='%23dceaff' fill-opacity='0.52'%3E%3Cellipse cx='32' cy='16' rx='6.5' ry='9.5' transform='rotate(14 32 16)'/%3E%3Cellipse cx='35' cy='31' rx='5' ry='6.5' transform='rotate(14 35 31)'/%3E%3Cellipse cx='112' cy='37' rx='6.5' ry='9.5' transform='rotate(14 112 37)'/%3E%3Cellipse cx='115' cy='22' rx='5' ry='6.5' transform='rotate(14 115 22)'/%3E%3C/g%3E%3C/svg%3E");
-  animation: footsteps-walk 8s linear infinite;
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 150px !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-left: -6px !important;
+  background: #ffffff !important;
+  border-radius: 0% 100% 50% 50% / 0% 50% 50% 100% !important;
+  transform: rotate(45deg) skew(10deg, 10deg) !important;
+  box-shadow: 0 0 8px rgba(220, 240, 255, 0.8) !important;
+  pointer-events: none !important;
+  z-index: 999 !important;
+  opacity: 0 !important;
+  animation: rain-drop-fall 3s cubic-bezier(.97,.03,.86,.12) infinite !important;
 }
 
-@keyframes footsteps-walk {
+@keyframes rain-drop-fall {
   0% {
-    background-position: 0px center;
+    bottom: 170px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    bottom: 36px;
+    opacity: 0.9;
   }
   100% {
-    background-position: 160px center;
+    bottom: 28px;
+    opacity: 0;
   }
 }
 
-/* ⑤ 間の区切り線（<hr>）をすべて消す */
+/* ⑤ ページ下部に広がる波紋（#board-footer::after で描画） */
+#board-footer {
+  position: relative;
+}
+
+#board-footer::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: -14px !important;
+  width: 240px !important;
+  height: 80px !important;
+  margin-left: -120px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(235, 246, 255, 0.85) !important;
+  box-shadow: 0 0 10px rgba(195, 225, 255, 0.35) !important;
+  transform: scale(0.05, 0.05) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 998 !important;
+  animation: rain-ripple-spread 3s ease-out infinite !important;
+}
+
+@keyframes rain-ripple-spread {
+  0% {
+    transform: scale(0.05, 0.05);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(0.08, 0.08);
+    opacity: 0;
+  }
+  84% {
+    transform: scale(0.25, 0.25);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+
+/* ⑥ 間の区切り線（<hr>）をすべて消す */
 hr {
   display: none !important;
   border: none !important;
 }
 
-/* ⑥ 2レス目以降（#postList .post）：罫線なしのノート枠 */
+/* ⑦ 2レス目以降（#postList .post）：罫線なしのノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -116,7 +171,7 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑦ 2レス目以降の付箋タイトル（1行コンパクト） */
+/* ⑧ 2レス目以降の付箋タイトル（1行コンパクト） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
@@ -161,7 +216,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑧ 1レス目（.post.first）：星と細線で飾る見出しエリア */
+/* ⑨ 1レス目（.post.first）：星と細線で飾る見出しエリア */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -247,7 +302,7 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* ⑨ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑩ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -295,7 +350,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑩ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
+/* ⑪ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -337,7 +392,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑪ 本文・操作ボタンの整頓 */
+/* ⑫ 本文・操作ボタンの整頓 */
 .post .post-body,
 .post .post-body p.line-text {
   border: none !important;
