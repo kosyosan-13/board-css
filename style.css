@@ -71,12 +71,12 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠 */
+/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠＋ウネウネ波＆水滴で水が溜まる演出 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
   display: block !important;
-  background-color: rgba(13, 18, 31, 0.85) !important;
+  background-color: rgba(13, 18, 31, 0.88) !important;
   background-image: none !important;
   color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
@@ -90,79 +90,90 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ノート内側（.post-body）：しずく型の水滴が落ちて、水位の線だけが上がって緩やかに波打つ */
+/* 枠の中にウネウネした波＋水滴＋溜まっていく水を描く */
 body.board-black #postList .post .post-body,
 body.board-black .post:not(.first) .post-body {
   position: relative !important;
   border-radius: 10px !important;
-  padding: 10px 12px !important;
+  padding: 12px 14px !important;
   margin-top: 4px !important;
   background-color: transparent !important;
+  background-repeat: repeat-x, no-repeat !important;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20' viewBox='0 0 14 20'%3E%3Cpath d='M7 1.5 C7 1.5 1.5 9.2 1.5 13.2 A5.5 5.5 0 0 0 12.5 13.2 C12.5 9.2 7 1.5 7 1.5 Z' fill='rgba(225,242,255,0.55)' stroke='rgba(240,248,255,0.75)' stroke-width='0.9'/%3E%3C/svg%3E"),
-    linear-gradient(
-      178deg,
-      transparent 0%,
-      transparent calc(99.2% - var(--water-h, 55%)),
-      rgba(225, 240, 255, 0.45) calc(100% - var(--water-h, 55%)),
-      rgba(225, 240, 255, 0.45) calc(100.6% - var(--water-h, 55%)),
-      transparent calc(101.4% - var(--water-h, 55%)),
-      transparent 100%
-    ) !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-size: 12px 17px, 100% 100% !important;
-  background-position: 74% var(--drop-pos, -24px), 0 0 !important;
-  animation: drop-and-water-line 12s ease-in-out infinite !important;
+    /* ウネウネ波＋下の水の面（SVG） */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' preserveAspectRatio='none'%3E%3Cpath d='M0,18 Q30,4 60,18 T120,18 T180,18 T240,18 L240,80 L0,80 Z' fill='rgba(125,185,255,0.28)'/%3E%3Cpath d='M0,18 Q30,4 60,18 T120,18 T180,18 T240,18' fill='none' stroke='rgba(225,242,255,0.75)' stroke-width='2'/%3E%3C/svg%3E"),
+    /* 落ちてくる水滴（SVGの雫） */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12,2 C12,2 21,15 21,21 A9,9 0 0,1 3,21 C3,15 12,2 12,2 Z' fill='rgba(220,240,255,0.85)' stroke='rgba(255,255,255,0.9)' stroke-width='1.2'/%3E%3C/svg%3E") !important;
+  background-size:
+    240px var(--wave-h, 55%),
+    12px 16px !important;
+  background-position:
+    var(--wave-x, 0px) 100%,
+    72% var(--drop-top, 6%) !important;
+  animation:
+    wave-slosh 4s linear infinite,
+    water-rise 7.5s ease-in-out infinite,
+    drop-fall 2.5s ease-in infinite !important;
 }
 
-@property --water-h {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 55%;
-}
-
-@property --drop-pos {
+@property --wave-x {
   syntax: "<length>";
   inherits: false;
-  initial-value: -24px;
+  initial-value: 0px;
 }
 
-@keyframes drop-and-water-line {
+@property --wave-h {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 20%;
+}
+
+@property --drop-top {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 5%;
+}
+
+/* 波が横方向にウネウネ流れる */
+@keyframes wave-slosh {
   0% {
-    --drop-pos: -24px;
-    --water-h: 0%;
-  }
-  12% {
-    --drop-pos: 42px;
-    --water-h: 14%;
-  }
-  22% {
-    --drop-pos: 96px;
-    --water-h: 55%;
-  }
-  40% {
-    --drop-pos: -24px;
-    --water-h: 51%;
-  }
-  58% {
-    --drop-pos: -24px;
-    --water-h: 58%;
-  }
-  76% {
-    --drop-pos: -24px;
-    --water-h: 52%;
-  }
-  92% {
-    --drop-pos: -24px;
-    --water-h: 57%;
+    --wave-x: 0px;
   }
   100% {
-    --drop-pos: -24px;
-    --water-h: 55%;
+    --wave-x: 240px;
   }
 }
 
-/* ⑥ 2レス目以降の付箋タイトル（元の枠上・左寄りの位置） */
+/* 水位が下からじわっと上がって溜まる */
+@keyframes water-rise {
+  0% {
+    --wave-h: 15%;
+  }
+  50% {
+    --wave-h: 65%;
+  }
+  80% {
+    --wave-h: 85%;
+  }
+  100% {
+    --wave-h: 15%;
+  }
+}
+
+/* 水滴が上から下へポトンと落ちる */
+@keyframes drop-fall {
+  0% {
+    --drop-top: 4%;
+  }
+  85% {
+    --drop-top: 72%;
+  }
+  100% {
+    --drop-top: 82%;
+  }
+}
+
+/* ⑥ 2レス目以降の付箋タイトル（元の枠上・左寄りの位置に戻す） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
