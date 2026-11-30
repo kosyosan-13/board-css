@@ -71,9 +71,10 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 通常の投稿ブロック（ノートデザイン） */
-article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
-  position: relative;
+/* ⑤ 2レス目以降（#postList .post）：ノート横線＋手書き風の囲い */
+#postList .post,
+.post:not(.first) {
+  position: relative !important;
   background-color: #0d121f !important;
   background-image: repeating-linear-gradient(
     to bottom,
@@ -82,22 +83,20 @@ article, .post, .res, .entry, .comment, .item, .thread-item, .diary-entry {
     rgba(195, 218, 255, 0.16) 27px,
     rgba(195, 218, 255, 0.16) 28px
   ) !important;
-  color: #f2f5fa;
+  color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
-  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
-  padding: 52px 20px 26px 20px;
-  margin: 44px 0;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
+  padding: 52px 20px 26px 20px !important;
+  margin: 44px 0 !important;
+  text-align: left !important;
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.15);
+    0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 付箋タイトル */
-.post .post-head,
-article h2, article h3, article h4, article .subject, article .entry-title, article .res-title, article .title,
-.post h2, .post h3, .post h4, .post .subject, .post .entry-title, .post .res-title, .post .title,
-.res h2, .res h3, .res h4, .res .subject, .res .res-title, .res .title,
-.entry h2, .entry h3, .entry h4, .entry .subject, .entry .entry-title, .entry .title {
+/* ⑥ 2レス目以降の付箋タイトル（1行コンパクト） */
+#postList .post .post-head,
+.post:not(.first) .post-head {
   position: absolute !important;
   top: -12px !important;
   left: 8px !important;
@@ -113,21 +112,23 @@ article h2, article h3, article h4, article .subject, article .entry-title, arti
   padding: 3px 10px !important;
   font-size: 11.5px !important;
   line-height: 1.35 !important;
-  font-weight: 600;
+  font-weight: 600 !important;
   color: #141c30 !important;
   background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%) !important;
   border-left: 4px solid #84a7db !important;
-  border-radius: 2px 6px 6px 2px;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
-  transform: rotate(-2deg);
-  z-index: 2;
+  border-radius: 2px 6px 6px 2px !important;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
+  transform: rotate(-2deg) !important;
+  z-index: 2 !important;
 }
 
-.post .post-head *,
-article h2 *, article h3 *, article h4 *, article .subject *,
-.post h2 *, .post h3 *, .post h4 *, .post .subject *,
-.res h2 *, .res h3 *, .res h4 *, .res .subject *,
-.entry h2 *, .entry h3 *, .entry h4 *, .entry .subject * {
+#postList .post .post-head .time,
+.post:not(.first) .post-head .time {
+  display: none !important;
+}
+
+#postList .post .post-head *,
+.post:not(.first) .post-head * {
   display: inline !important;
   white-space: nowrap !important;
   margin: 0 !important;
@@ -138,27 +139,55 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目だけを見出しエリアにする（箱なし・白い薄線の波打ち際＆砂浜） */
-.post:first-of-type {
+/* ⑦ 1レス目（.post.first）：枠なし見出し＋白い薄線の海・砂浜＋歩く足跡 */
+.post.first {
   position: relative !important;
   background: transparent !important;
   background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 16px 10px 18px !important;
-  margin: 10px auto 36px !important;
+  padding: 18px 10px 18px !important;
+  margin: 12px auto 34px !important;
   text-align: center !important;
   overflow: visible !important;
 }
 
-.post:first-of-type .post-head,
-.post:first-of-type .time {
+/* 1レス目の番号と日時は隠して、名前（タイトル）を見出しとして表示 */
+.post.first .post-head {
+  position: static !important;
+  display: block !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  padding: 0 !important;
+  margin: 0 0 8px !important;
+  font-size: 0 !important;
+  line-height: 1.5 !important;
+}
+
+.post.first .post-head a.post-no,
+.post.first .post-head .time,
+.post.first .post-head br {
   display: none !important;
 }
 
-.post:first-of-type .post-body,
-.post:first-of-type .post-body p.line-text {
+.post.first .post-head .name {
+  display: inline-block !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #f3f7ff !important;
+  letter-spacing: 0.08em !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 0 6px 0 !important;
+  border-bottom: 1px solid rgba(235, 245, 255, 0.25) !important;
+}
+
+/* 1レス目の本文（枠なし・背景線なし） */
+.post.first .post-body,
+.post.first .post-body p.line-text {
   position: relative !important;
   width: auto !important;
   height: auto !important;
@@ -171,59 +200,19 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   background-image: none !important;
   box-shadow: none !important;
   display: block !important;
-  color: #eef3ff !important;
-  line-height: 1.85 !important;
+  color: rgba(238, 243, 255, 0.88) !important;
+  line-height: 1.8 !important;
   text-align: center !important;
 }
 
-.post:first-of-type .post-actions {
+.post.first .post-actions {
   margin-top: 8px !important;
   font-size: 12px !important;
   opacity: 0.72;
 }
 
-/* 2レス目以降は必ず通常のノート表示に戻す（first-of-type誤爆防止） */
-.post ~ .post {
-  position: relative !important;
-  background-color: #0d121f !important;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 27px,
-    rgba(195, 218, 255, 0.16) 27px,
-    rgba(195, 218, 255, 0.16) 28px
-  ) !important;
-  border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
-  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
-  padding: 52px 20px 26px 20px !important;
-  margin: 44px 0 !important;
-  text-align: left !important;
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(185, 212, 255, 0.15) !important;
-}
-
-.post ~ .post .post-head {
-  display: inline-block !important;
-}
-
-.post ~ .post .time {
-  display: block !important;
-}
-
-.post ~ .post .post-body,
-.post ~ .post .post-body p.line-text {
-  text-align: left !important;
-}
-
-.post ~ .post::before,
-.post ~ .post::after {
-  display: none !important;
-  content: none !important;
-}
-
 /* 1レス目下の「白い薄線で描く水平線・波打ち際・砂浜の輪郭」 */
-.post:first-of-type::after {
+.post.first::after {
   content: "";
   display: block;
   width: 100%;
@@ -236,7 +225,7 @@ article h2 *, article h3 *, article h4 *, article .subject *,
 }
 
 /* 砂浜の白い薄線足跡が1歩ずつ順番に歩いて浮かぶアニメーション */
-.post:first-of-type::before {
+.post.first::before {
   content: "";
   position: absolute;
   bottom: 18px;
@@ -279,16 +268,7 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   }
 }
 
-/* ⑧ 日時・本文・操作ボタンの整頓 */
-.post .time {
-  display: block;
-  margin-top: 4px;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: rgba(215, 228, 255, 0.72) !important;
-  border: none !important;
-}
-
+/* ⑧ 本文・操作ボタンの整頓 */
 .post .post-body,
 .post .post-body p.line-text {
   border: none !important;
@@ -297,12 +277,12 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   background: transparent !important;
 }
 
-.post .post-body p.line-text {
+#postList .post .post-body p.line-text {
   margin: 8px 0 14px;
   line-height: 28px;
 }
 
-.post .post-actions {
+#postList .post .post-actions {
   margin-top: 14px;
   font-size: 13px;
   color: rgba(215, 228, 255, 0.8);
