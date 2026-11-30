@@ -221,7 +221,6 @@ hr {
 
 .post.first .post-actions {
   margin-top: 10px !important;
-  font-size: 12px !important;
   opacity: 0.75;
 }
 
@@ -273,10 +272,15 @@ hr {
   font-size: 11.5px !important;
 }
 
-/* ⑨ 削除・管理・編集の文字を消して、白黒記号だけを表示 */
+/* ⑨ [ ] や削除・管理・編集の文字を消して、白黒記号だけを並べる */
 .post-actions {
-  font-size: 11.5px !important;
-  color: rgba(215, 230, 255, 0.45) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
 }
 
 .post-actions a {
@@ -285,7 +289,8 @@ hr {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 4px !important;
+  min-width: 18px !important;
+  height: 18px !important;
 }
 
 .post-actions a::before {
