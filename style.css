@@ -225,15 +225,16 @@ hr {
   opacity: 0.7;
 }
 
-/* ⑧ ナビゲーション（▼|前|次|最初|最後|書き込み|検索）を絵文字・記号風に */
+/* ⑧ ナビゲーション：前・次・最初・最後は残しつつ、記号を小さめ・華奢に */
 .btn-spacing {
   display: flex !important;
+  flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 6px !important;
   margin: 14px 0 !important;
-  font-size: 0 !important; /* 元の「|」や文字を隠す */
-  color: transparent !important;
+  font-size: 12.5px !important;
+  color: rgba(215, 230, 255, 0.65) !important;
 }
 
 .btn-spacing a {
@@ -241,50 +242,55 @@ hr {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 28px !important;
-  height: 28px !important;
+  min-width: 20px !important;
+  height: 20px !important;
   font-size: 0 !important;
   text-decoration: none !important;
   color: transparent !important;
 }
 
 .btn-spacing a::before {
-  font-size: 16px !important;
+  font-family: "Klee One", sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
   line-height: 1 !important;
-  color: #dceaff !important;
-  text-shadow: 0 0 8px rgba(195, 220, 255, 0.35) !important;
+  color: rgba(230, 239, 255, 0.88) !important;
+  text-shadow: 0 0 6px rgba(195, 220, 255, 0.25) !important;
 }
 
-/* 上下移動（▼ / ▲） */
 .btn-spacing a[href="#btm"]::before {
-  content: "⬇" !important;
+  content: "↓" !important;
 }
 .btn-spacing a[href="#top"]::before {
-  content: "⬆" !important;
+  content: "↑" !important;
+}
+.btn-spacing a[href*="/write"]::before {
+  content: "✎" !important;
+  font-size: 12px !important;
+}
+.btn-spacing a[href*="/search"]::before {
+  content: "⚲" !important;
+  font-size: 12px !important;
 }
 
-/* 前・次・最初・最後・書き込み・検索（URLのパターンで判定） */
 .btn-spacing a[href*="prev"]::before,
 .btn-spacing a[href*="before"]::before {
-  content: "◀" !important;
+  content: "‹" !important;
+  font-size: 13.5px !important;
 }
 .btn-spacing a[href*="next"]::before,
 .btn-spacing a[href*="after"]::before {
-  content: "▶" !important;
+  content: "›" !important;
+  font-size: 13.5px !important;
 }
-.btn-spacing a[href*="first"]::before,
-.btn-spacing a[href*="top"]::before:not([href="#top"]) {
-  content: "⏮" !important;
+.btn-spacing a[href*="first"]::before {
+  content: "«" !important;
+  font-size: 13px !important;
 }
 .btn-spacing a[href*="last"]::before,
 .btn-spacing a[href*="end"]::before {
-  content: "⏭" !important;
-}
-.btn-spacing a[href*="/write"]::before {
-  content: "✍️" !important;
-}
-.btn-spacing a[href*="/search"]::before {
-  content: "🔍" !important;
+  content: "»" !important;
+  font-size: 13px !important;
 }
 
 /* ⑨ 本文・操作ボタンの整頓 */
