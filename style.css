@@ -254,43 +254,42 @@ body.board-black .post:not(.first) {
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   padding: 10px 6px !important;
   overflow: visible !important;
 }
 
-/* 「編集中」の上をトコトコ走るスクーター */
+/* 「編集中」の上に走るスクーター（元画像のシルエットを再現） */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 24px !important;
-  height: 11px !important;
-  margin: 0 auto 6px !important;
-  border-radius: 9px 12px 3px 5px !important;
-  background: #e8f1ff !important;
-  box-shadow:
-    -7px 8px 0 -2px #e8f1ff,
-    8px 8px 0 -2px #e8f1ff,
-    0 0 8px rgba(215, 235, 255, 0.8) !important;
-  animation: scooter-run-top 3.2s ease-in-out infinite !important;
+  width: 44px !important;
+  height: 36px !important;
+  margin: 0 auto 4px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='100' viewBox='0 0 120 100'%3E%3Cg fill='%23eef6ff'%3E%3Ccircle cx='46' cy='16' r='6'/%3E%3Cline x1='46' y1='21' x2='38' y2='29' stroke='%23eef6ff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='22' y='28' width='22' height='10' rx='4'/%3E%3Cpath d='M34,37 L46,37 L38,63 L14,63 Q16,49 34,37 Z'/%3E%3Cpath d='M14,64 L62,64 L62,69 L14,69 Z'/%3E%3Cpath d='M38,63 Q52,66 62,56 L62,48 L92,48 Q102,48 106,66 L62,66 Z'/%3E%3Crect x='64' y='38' width='26' height='8' rx='3'/%3E%3Cpath d='M68,66 A15,15 0 0,1 98,66' fill='none' stroke='%23eef6ff' stroke-width='3.5'/%3E%3Ccircle cx='28' cy='76' r='11' fill='none' stroke='%23eef6ff' stroke-width='5'/%3E%3Ccircle cx='83' cy='76' r='11' fill='none' stroke='%23eef6ff' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") !important;
+  filter: drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
+  animation: scooter-run-top 3.6s ease-in-out infinite !important;
 }
 
 @keyframes scooter-run-top {
   0% {
-    transform: translateX(-32px) translateY(0px);
+    transform: translateX(-34px) translateY(0px);
   }
   25% {
-    transform: translateX(-16px) translateY(-2px);
+    transform: translateX(-17px) translateY(-2px);
   }
   50% {
     transform: translateX(0px) translateY(0px);
   }
   75% {
-    transform: translateX(16px) translateY(-2px);
+    transform: translateX(17px) translateY(-2px);
   }
   100% {
-    transform: translateX(32px) translateY(0px);
+    transform: translateX(34px) translateY(0px);
   }
 }
 
