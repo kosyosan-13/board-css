@@ -71,7 +71,7 @@ hr {
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠＋中に水が溜まる演出 */
+/* ⑤ 2レス目以降（#postList .post）：罫線なしの枠＋水滴が落ちて水が溜まる演出 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -90,44 +90,89 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* 枠の中に下から上へ溜まっていく水（::afterで確実に描画） */
+/* 落ちてくる水滴（::before） */
+body.board-black #postList .post::before,
+body.board-black .post:not(.first)::before {
+  content: "" !important;
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  top: 24px !important;
+  left: 68% !important;
+  width: 6px !important;
+  height: 9px !important;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35% !important;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(165, 212, 255, 0.55)) !important;
+  box-shadow: 0 0 8px rgba(210, 232, 255, 0.75) !important;
+  opacity: 0 !important;
+  animation: drop-water 2.6s cubic-bezier(0.55, 0.05, 0.85, 0.35) infinite !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+@keyframes drop-water {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+    transform: translateY(8px) scale(1);
+  }
+  82% {
+    opacity: 0.9;
+    transform: translateY(95px) scale(0.95, 1.15);
+  }
+  95% {
+    opacity: 0.3;
+    transform: translateY(108px) scale(1.6, 0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(112px) scale(1.8, 0.2);
+  }
+}
+
+/* 枠の中に下から上へ溜まっていく水（::after） */
 body.board-black #postList .post::after,
 body.board-black .post:not(.first)::after {
   content: "" !important;
   display: block !important;
   visibility: visible !important;
   position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  top: auto !important;
+  inset: 0 !important;
   width: 100% !important;
-  height: 0% !important;
+  height: 100% !important;
   background: linear-gradient(
     to top,
-    rgba(105, 170, 245, 0.45) 0%,
-    rgba(150, 200, 255, 0.30) 85%,
-    rgba(230, 245, 255, 0.55) 100%
+    rgba(95, 165, 245, 0.40) 0%,
+    rgba(145, 198, 255, 0.26) 65%,
+    rgba(225, 242, 255, 0.45) 100%
   ) !important;
-  border-top: 1.5px solid rgba(240, 248, 255, 0.75) !important;
-  box-shadow: 0 -4px 14px rgba(185, 225, 255, 0.3) !important;
-  animation: fill-note-water 6.5s ease-in-out infinite !important;
+  clip-path: inset(100% 0% 0% 0%) !important;
+  animation: fill-water-by-drop 8s ease-in-out infinite !important;
   pointer-events: none !important;
   z-index: 0 !important;
 }
 
-@keyframes fill-note-water {
+@keyframes fill-water-by-drop {
   0% {
-    height: 0%;
+    clip-path: inset(100% 0% 0% 0%);
   }
-  70% {
-    height: 85%;
+  25% {
+    clip-path: inset(78% 0% 0% 0%);
   }
-  85% {
-    height: 80%;
+  50% {
+    clip-path: inset(54% 0% 0% 0%);
+  }
+  75% {
+    clip-path: inset(26% 0% 0% 0%);
+  }
+  88% {
+    clip-path: inset(28% 0% 0% 0%);
   }
   100% {
-    height: 0%;
+    clip-path: inset(100% 0% 0% 0%);
   }
 }
 
@@ -135,7 +180,7 @@ body.board-black .post:not(.first)::after {
 body.board-black #postList .post > *,
 body.board-black .post:not(.first) > * {
   position: relative !important;
-  z-index: 1 !important;
+  z-index: 2 !important;
 }
 
 /* ⑥ 2レス目以降の付箋タイトル（1行コンパクト） */
@@ -163,7 +208,7 @@ body.board-black .post:not(.first) > * {
   border-radius: 2px 6px 6px 2px !important;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
   transform: rotate(-2deg) !important;
-  z-index: 2 !important;
+  z-index: 3 !important;
 }
 
 #postList .post .post-head .time,
@@ -353,7 +398,6 @@ body.board-black .post:not(.first) > * {
   font-size: 11px !important;
 }
 
-/* 歯車(⚙)はTwemojiにカラー化されるため、確実に白黒の「❖」を使用 */
 .post-actions a[href*="thread-setting"]::before {
   content: "❖" !important;
   font-size: 11.5px !important;
