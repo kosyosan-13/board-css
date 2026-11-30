@@ -149,7 +149,7 @@ article h2 *, article h3 *, article h4 *, article .subject *,
   color: #141c30 !important;
 }
 
-/* ⑦ 1レス目（見出しエリア）：枠なし・横長の月なし・夜の海＋うっすら透明な足跡 */
+/* ⑦ 1レス目（見出しエリア）：枠なし・横長の月なし・夜の海＋靴の足跡 */
 .post:first-of-type,
 article:first-of-type {
   position: relative !important;
@@ -200,20 +200,20 @@ article:first-of-type {
   display: block;
   width: 100%;
   max-width: 480px;
-  height: 115px;
+  height: 125px;
   margin: 10px auto 0;
   border-radius: 16px;
   background:
-    radial-gradient(ellipse 3px 5px at 42% 84%, rgba(215, 230, 255, 0.08) 55%, transparent 70%),
-    radial-gradient(ellipse 3px 5px at 47% 79%, rgba(215, 230, 255, 0.07) 55%, transparent 70%),
-    radial-gradient(ellipse 2.5px 4.5px at 44% 73%, rgba(215, 230, 255, 0.06) 55%, transparent 70%),
-    radial-gradient(ellipse 2.5px 4px at 49% 68%, rgba(215, 230, 255, 0.05) 55%, transparent 70%),
-    radial-gradient(ellipse 105% 10px at 50% 54%, rgba(220, 238, 255, 0.16) 45%, transparent 65%),
+    /* 靴の足跡（前足部＋かかと＋土踏まずのくびれをSVGで描画） */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cg fill='%23dceaff'%3E%3C!-- 手前・左足 --%3E%3Cg transform='translate(92, 76) rotate(-14)'%3E%3Cellipse cx='0' cy='-7' rx='5.2' ry='6.2' fill-opacity='0.14'/%3E%3Cellipse cx='0.5' cy='4.5' rx='3.8' ry='4.6' fill-opacity='0.13'/%3E%3C/g%3E%3C!-- 手前・右足 --%3E%3Cg transform='translate(114, 65) rotate(-10)'%3E%3Cellipse cx='0' cy='-6.5' rx='4.8' ry='5.8' fill-opacity='0.12'/%3E%3Cellipse cx='0.5' cy='4' rx='3.5' ry='4.2' fill-opacity='0.11'/%3E%3C/g%3E%3C!-- 奥・左足 --%3E%3Cg transform='translate(103, 52) rotate(-12)'%3E%3Cellipse cx='0' cy='-5.8' rx='4.2' ry='5' fill-opacity='0.09'/%3E%3Cellipse cx='0.5' cy='3.5' rx='3.1' ry='3.7' fill-opacity='0.08'/%3E%3C/g%3E%3C!-- さらに奥・右足 --%3E%3Cg transform='translate(120, 42) rotate(-8)'%3E%3Cellipse cx='0' cy='-5' rx='3.6' ry='4.3' fill-opacity='0.06'/%3E%3Cellipse cx='0.5' cy='3' rx='2.7' ry='3.2' fill-opacity='0.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center 68% / 240px 110px no-repeat,
+    /* 波打ち際のうっすらした光 */
+    radial-gradient(ellipse 105% 10px at 50% 48%, rgba(220, 238, 255, 0.16) 45%, transparent 65%),
+    /* 夜海〜砂浜のグラデーション */
     linear-gradient(
       180deg,
       rgba(14, 34, 72, 0.50) 0%,
-      rgba(22, 54, 102, 0.40) 50%,
-      rgba(155, 168, 192, 0.14) 58%,
+      rgba(22, 54, 102, 0.40) 46%,
+      rgba(155, 168, 192, 0.14) 54%,
       rgba(195, 204, 222, 0.18) 100%
     );
   box-shadow: none !important;
