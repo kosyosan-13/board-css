@@ -28,7 +28,7 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 100px;
+  padding: 20px 14px 140px;
 }
 
 /* ③ 背景の流れ星 */
@@ -65,13 +65,101 @@ body.board-black::after {
   100% { transform: translate(-380px, 260px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ 間の区切り線（<hr>）をすべて消す */
+/* ④ ページ下部に落ちてくる雨粒 */
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+html::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 185px !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-left: -6px !important;
+  background: #ffffff !important;
+  border-radius: 0% 100% 50% 50% / 0% 50% 50% 100% !important;
+  transform: rotate(45deg) skew(10deg, 10deg) !important;
+  box-shadow: 0 0 8px rgba(220, 240, 255, 0.9) !important;
+  pointer-events: none !important;
+  z-index: 999 !important;
+  opacity: 0 !important;
+  animation: rain-drop-fall 3s cubic-bezier(.97,.03,.86,.12) infinite !important;
+}
+
+@keyframes rain-drop-fall {
+  0% {
+    bottom: 205px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    bottom: 66px;
+    opacity: 0.9;
+  }
+  100% {
+    bottom: 58px;
+    opacity: 0;
+  }
+}
+
+/* ⑤ ページ下部に広がる波紋 */
+.per-page {
+  position: relative;
+}
+
+.per-page::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 34px !important;
+  width: 240px !important;
+  height: 68px !important;
+  margin-left: -120px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid rgba(235, 246, 255, 0.95) !important;
+  box-shadow:
+    0 0 14px rgba(205, 230, 255, 0.65),
+    inset 0 0 12px rgba(205, 230, 255, 0.4) !important;
+  transform: scale(0.08, 0.08) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 998 !important;
+  animation: rain-ripple-spread 3s ease-out infinite !important;
+}
+
+@keyframes rain-ripple-spread {
+  0% {
+    transform: scale(0.08, 0.08);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(0.32, 0.32);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.08, 1.08);
+    opacity: 0;
+  }
+}
+
+/* ⑥ 間の区切り線（<hr>）をすべて消す */
 hr {
   display: none !important;
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしのノート枠 */
+/* ⑦ 2レス目以降（#postList .post）：罫線なしのノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -81,8 +169,8 @@ body.board-black .post:not(.first) {
   color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
   border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px !important;
-  padding: 52px 20px 24px 20px !important;
-  margin: 48px 0 !important;
+  padding: 50px 20px 24px 20px !important;
+  margin: 46px 0 !important;
   text-align: left !important;
   overflow: visible !important;
   box-shadow:
@@ -90,30 +178,36 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 2レス目以降の付箋タイトル（名前の下に日付・時間を表示） */
+/* ⑧ 2レス目以降：セロハンテープ風の2行見出し（1行目：番号＋名前 / 2行目：日時） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
-  top: -14px !important;
-  left: 8px !important;
+  top: -13px !important;
+  left: 10px !important;
   width: auto !important;
   max-width: calc(100% - 24px) !important;
   height: auto !important;
   min-height: 0 !important;
-  display: inline-flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 2px !important;
+  display: block !important;
   margin: 0 !important;
-  padding: 4px 11px !important;
-  font-size: 11.5px !important;
-  line-height: 1.3 !important;
-  font-weight: 600 !important;
-  color: #141c30 !important;
-  background: linear-gradient(135deg, #e8f1ff 0%, #c6daf7 100%) !important;
-  border-left: 4px solid #84a7db !important;
-  border-radius: 2px 6px 6px 2px !important;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
+  padding: 4px 12px !important;
+  font-size: 0 !important;
+  line-height: 1.35 !important;
+  color: #162038 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(232, 243, 255, 0.72) 0%,
+    rgba(202, 224, 252, 0.58) 50%,
+    rgba(238, 246, 255, 0.72) 100%
+  ) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-bottom: 1px solid rgba(140, 175, 220, 0.35) !important;
+  border-left: 2px dashed rgba(255, 255, 255, 0.65) !important;
+  border-right: 2px dashed rgba(255, 255, 255, 0.65) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
   transform: rotate(-1.5deg) !important;
   z-index: 2 !important;
 }
@@ -123,6 +217,7 @@ body.board-black .post:not(.first) {
   display: none !important;
 }
 
+/* 1行目：番号と名前を横並びで1行にまとめる */
 #postList .post .post-head .post-no,
 #postList .post .post-head .name,
 .post:not(.first) .post-head .post-no,
@@ -130,27 +225,31 @@ body.board-black .post:not(.first) {
   display: inline !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
-  line-height: 1.3 !important;
-  color: #141c30 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  color: #162038 !important;
   background: none !important;
   box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
+/* 2行目：日時を名前と番号の直下に1行で表示 */
 #postList .post .post-head .time,
 .post:not(.first) .post-head .time {
   display: block !important;
   font-size: 9.5px !important;
   font-weight: 400 !important;
-  line-height: 1.25 !important;
-  color: #2b3d5c !important;
-  opacity: 0.9 !important;
-  margin: 0 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  color: #243656 !important;
+  margin-top: 1px !important;
   padding: 0 !important;
   background: none !important;
   box-shadow: none !important;
 }
 
-/* ⑦ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを走らせる */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを走らせる */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -191,15 +290,15 @@ body.board-black .post:not(.first) {
   content: "" !important;
   display: block !important;
   flex: 0 0 auto !important;
-  width: 44px !important;
+  width: 48px !important;
   height: 36px !important;
   margin: 0 auto 4px !important;
   background-color: transparent !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg fill='%23eef5ff' fill-opacity='0.92'%3E%3Ccircle cx='30' cy='77' r='11' fill='none' stroke='%23eef5ff' stroke-width='6'/%3E%3Ccircle cx='84' cy='77' r='11' fill='none' stroke='%23eef5ff' stroke-width='6'/%3E%3Cpath d='M16,60 Q21,43 39,43 L48,22 L34,22 L34,15 L56,15 L59,9 L66,9 L63,16 L72,18 L70,24 L56,22 L48,49 Q65,53 73,45 L97,45 Q105,45 107,62 L16,62 Z'/%3E%3Crect x='70' y='34' width='23' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg fill='%23eef5ff'%3E%3Ccircle cx='30' cy='77' r='11' fill='none' stroke='%23eef5ff' stroke-width='6'/%3E%3Ccircle cx='84' cy='77' r='11' fill='none' stroke='%23eef5ff' stroke-width='6'/%3E%3Cpath d='M16,60 Q21,43 39,43 L48,22 L34,22 L34,15 L56,15 L59,9 L66,9 L63,16 L72,18 L70,24 L56,22 L48,49 Q65,53 73,45 L97,45 Q105,45 107,62 L16,62 Z'/%3E%3Crect x='70' y='34' width='23' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: contain !important;
-  filter: drop-shadow(0 0 6px rgba(215, 235, 255, 0.7)) !important;
+  filter: drop-shadow(0 0 6px rgba(215, 235, 255, 0.75)) !important;
   animation: scooter-run-top 3.6s ease-in-out infinite !important;
 }
 
@@ -242,7 +341,7 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* ⑧ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
+/* ⑩ ナビゲーション：小さめの白黒記号＋文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -290,7 +389,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑨ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
+/* ⑪ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -332,7 +431,7 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑩ 本文・操作ボタンの整頓 */
+/* ⑫ 本文・操作ボタンの整頓 */
 .post .post-body p.line-text {
   border: none !important;
   border-bottom: none !important;
@@ -357,6 +456,6 @@ a:hover {
   color: #e0edff;
 }
 
-article *, .post *, .res *, .entry *, .comment *, .item *, .thread-item *, .diary-entry * {
+.post *, a {
   text-decoration: none !important;
 }
