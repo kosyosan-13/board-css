@@ -218,7 +218,7 @@ body.board-black .post:not(.first) {
   color: #141c30 !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」と走るスクーターを表示 */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上にスクーターを表示 */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -246,51 +246,21 @@ body.board-black .post:not(.first) {
 .post.first .post-body {
   position: relative !important;
   display: block !important;
-  overflow: hidden !important;
-  padding: 28px 6px 10px !important;
+  padding: 8px 6px 6px !important;
 }
 
-/* 「編集中」のあたりを横にトコトコ走るスクーター（CSS図形で確実に描画） */
+/* 「編集中」の真上に置くスクーター */
 .post.first .post-body::before {
   content: "" !important;
   display: block !important;
-  position: relative !important;
-  width: 28px !important;
-  height: 12px !important;
-  margin: 0 auto 8px !important;
-  border-radius: 10px 14px 4px 6px !important;
-  background: rgba(232, 243, 255, 0.9) !important;
-  box-shadow:
-    -8px 9px 0 -2px rgba(232, 243, 255, 0.9),
-    10px 9px 0 -2px rgba(232, 243, 255, 0.9),
-    0 0 8px rgba(210, 232, 255, 0.65) !important;
-  animation: scooter-slide 4.5s linear infinite !important;
-}
-
-@keyframes scooter-slide {
-  0% {
-    transform: translateX(-120px) translateY(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  25% {
-    transform: translateX(-60px) translateY(-2px);
-  }
-  50% {
-    transform: translateX(0px) translateY(0);
-  }
-  75% {
-    transform: translateX(60px) translateY(-2px);
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(120px) translateY(0);
-    opacity: 0;
-  }
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 auto 4px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-image: url("https://github.com/kosyosan-13/board-css/blob/main/7728-300x300.jpg?raw=true") !important;
+  filter: invert(1) brightness(1.1) drop-shadow(0 0 6px rgba(210, 232, 255, 0.55)) !important;
 }
 
 .post.first .post-body p.line-text {
