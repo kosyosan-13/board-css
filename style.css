@@ -260,7 +260,7 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
 }
 
-/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」のすぐ上にNoto Emojiの白黒🛵を置く */
+/* ⑨ 1レス目（.post.first）：見出しを隠して「編集中」の上に右から入り左で止まる🛵を置く */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -305,7 +305,6 @@ body.board-black .post:not(.first) {
   background: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  transform: none !important;
   font-family: "Noto Emoji", sans-serif !important;
   font-weight: 400 !important;
   font-size: 18px !important;
@@ -314,7 +313,22 @@ body.board-black .post:not(.first) {
   text-shadow: 0 0 8px rgba(195, 220, 255, 0.35) !important;
   filter: none !important;
   opacity: 1 !important;
-  animation: none !important;
+  transform: translateX(-28px) !important;
+  animation: scooter-enter-left 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes scooter-enter-left {
+  0% {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-28px);
+    opacity: 1;
+  }
 }
 
 .post.first .post-body p.line-text {
