@@ -116,29 +116,29 @@ body.board-black::after {
 }
 
 body.board-black::before {
-  top: 12%;
-  left: 82%;
-  animation: shooting-star-upper 8s ease-in-out infinite;
+  top: 13%;
+  left: 84%;
+  animation: shooting-star-upper 9s ease-in-out 0s infinite;
 }
 
 body.board-black::after {
-  top: 48%;
-  left: 78%;
+  top: 52%;
+  left: 76%;
   width: 110px;
-  animation: shooting-star-lower 10s ease-in-out 4s infinite;
+  animation: shooting-star-lower 13s ease-in-out 5.5s infinite;
 }
 
 @keyframes shooting-star-upper {
   0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
-  4% { opacity: 1; }
-  18% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
+  3.5% { opacity: 1; }
+  16% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
   100% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
 }
 
 @keyframes shooting-star-lower {
   0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
-  4% { opacity: 0.95; }
-  18% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
+  3% { opacity: 0.95; }
+  13% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
   100% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
 }
 
@@ -297,7 +297,7 @@ body.board-black .post:not(.first) {
   background: transparent !important;
   display: block !important;
   color: #f4f8ff !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
@@ -408,8 +408,8 @@ body.board-black .post:not(.first) {
 
 #postList .post .post-body p.line-text {
   margin: 8px 0 14px;
-  font-size: 14.5px !important;
-  line-height: 27.5px;
+  font-size: 13.5px !important;
+  line-height: 25.5px;
 }
 
 #postList .post .post-actions {
