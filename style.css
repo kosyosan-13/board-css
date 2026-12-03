@@ -1,47 +1,98 @@
-/* ① フォントの読み込み（Klee One ＋ Noto Emoji） */
 @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&display=swap');
 
-/* 全体をKlee Oneに統一 */
 html, body, body *, input, textarea, select, button, a {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
 }
 
-/* ② 宵闇の深いネイビー背景＋全体に散らした星屑＋右上のぼんやりした月 */
 body.board-black {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 86% 120px,
-      rgba(248, 251, 255, 0.58) 0px,
-      rgba(220, 234, 255, 0.28) 40px,
-      rgba(180, 208, 255, 0.11) 105px,
-      transparent 180px
-    ),
-    radial-gradient(2px 2px at 6% 3%, rgba(255, 255, 255, 0.92), transparent),
-    radial-gradient(1.5px 1.5px at 24% 5%, rgba(235, 245, 255, 0.8), transparent),
-    radial-gradient(2px 2px at 46% 2%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 68% 6%, rgba(225, 240, 255, 0.78), transparent),
-    radial-gradient(1.8px 1.8px at 14% 14%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 36% 16%, rgba(220, 235, 255, 0.76), transparent),
-    radial-gradient(2px 2px at 57% 12%, rgba(245, 250, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 93% 19%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(2px 2px at 8% 30%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 28% 34%, rgba(220, 235, 255, 0.76), transparent),
-    radial-gradient(2.2px 2.2px at 65% 37%, rgba(225, 240, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 85% 42%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(2px 2px at 15% 48%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 43% 52%, rgba(235, 245, 255, 0.78), transparent),
-    radial-gradient(2px 2px at 73% 56%, rgba(245, 250, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 91% 62%, rgba(220, 235, 255, 0.78), transparent),
-    radial-gradient(2px 2px at 10% 71%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 33% 75%, rgba(220, 235, 255, 0.76), transparent),
-    radial-gradient(2.2px 2.2px at 78% 73%, rgba(235, 245, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 19% 85%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(2px 2px at 55% 88%, rgba(225, 240, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 86% 90%, rgba(240, 248, 255, 0.82), transparent),
-    radial-gradient(1.8px 1.8px at 38% 96%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1.5px 1.5px at 74% 97%, rgba(230, 242, 255, 0.8), transparent),
+    radial-gradient(circle at 86% 120px, rgba(248, 251, 255, 0.58) 0px, rgba(220, 234, 255, 0.28) 40px, rgba(180, 208, 255, 0.11) 105px, transparent 180px),
+    radial-gradient(1.8px 1.8px at 4% 2%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.1px 1.1px at 11% 5%, rgba(235, 245, 255, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 19% 3%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 27% 7%, rgba(220, 235, 255, 0.65), transparent),
+    radial-gradient(1.9px 1.9px at 35% 2%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 44% 6%, rgba(240, 248, 255, 0.78), transparent),
+    radial-gradient(1px 1px at 52% 4%, rgba(225, 240, 255, 0.68), transparent),
+    radial-gradient(1.7px 1.7px at 61% 8%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.1px 1.1px at 69% 3%, rgba(235, 245, 255, 0.74), transparent),
+    radial-gradient(1.5px 1.5px at 78% 6%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.2px 1.2px at 95% 4%, rgba(245, 250, 255, 0.8), transparent),
+    radial-gradient(1.1px 1.1px at 7% 13%, rgba(225, 240, 255, 0.72), transparent),
+    radial-gradient(2px 2px at 15% 16%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1px 1px at 23% 12%, rgba(215, 235, 255, 0.65), transparent),
+    radial-gradient(1.6px 1.6px at 32% 18%, rgba(240, 248, 255, 0.84), transparent),
+    radial-gradient(1.1px 1.1px at 41% 14%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.4px 1.4px at 50% 19%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.9px 1.9px at 59% 15%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1px 1px at 68% 20%, rgba(235, 245, 255, 0.68), transparent),
+    radial-gradient(1.3px 1.3px at 92% 17%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.7px 1.7px at 5% 24%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.1px 1.1px at 13% 28%, rgba(220, 235, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 22% 25%, rgba(245, 250, 255, 0.82), transparent),
+    radial-gradient(1px 1px at 30% 30%, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.8px 1.8px at 39% 26%, rgba(235, 245, 255, 0.86), transparent),
+    radial-gradient(1.1px 1.1px at 48% 31%, rgba(215, 235, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 57% 27%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.2px 1.2px at 66% 32%, rgba(225, 240, 255, 0.74), transparent),
+    radial-gradient(1.6px 1.6px at 75% 29%, rgba(245, 250, 255, 0.84), transparent),
+    radial-gradient(1px 1px at 84% 26%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 94% 31%, rgba(235, 245, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 8% 36%, rgba(235, 245, 255, 0.76), transparent),
+    radial-gradient(2px 2px at 17% 40%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 26% 37%, rgba(220, 235, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 35% 42%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.1px 1.1px at 45% 38%, rgba(240, 248, 255, 0.72), transparent),
+    radial-gradient(1.7px 1.7px at 54% 43%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(2.2px 2.2px at 65% 38%, rgba(225, 240, 255, 0.92), transparent),
+    radial-gradient(1.1px 1.1px at 74% 41%, rgba(215, 235, 255, 0.68), transparent),
+    radial-gradient(1.5px 1.5px at 83% 45%, rgba(255, 255, 255, 0.84), transparent),
+    radial-gradient(1.2px 1.2px at 92% 39%, rgba(235, 245, 255, 0.76), transparent),
+    radial-gradient(1.8px 1.8px at 6% 49%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1px 1px at 14% 53%, rgba(220, 235, 255, 0.68), transparent),
+    radial-gradient(1.4px 1.4px at 24% 50%, rgba(240, 248, 255, 0.8), transparent),
+    radial-gradient(1.1px 1.1px at 33% 55%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.6px 1.6px at 42% 51%, rgba(225, 240, 255, 0.84), transparent),
+    radial-gradient(1px 1px at 51% 56%, rgba(215, 235, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 60% 52%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.2px 1.2px at 69% 57%, rgba(235, 245, 255, 0.74), transparent),
+    radial-gradient(1.9px 1.9px at 78% 54%, rgba(245, 250, 255, 0.88), transparent),
+    radial-gradient(1.1px 1.1px at 87% 59%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.4px 1.4px at 95% 53%, rgba(220, 235, 255, 0.78), transparent),
+    radial-gradient(1.2px 1.2px at 9% 63%, rgba(225, 240, 255, 0.74), transparent),
+    radial-gradient(1.9px 1.9px at 18% 67%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1px 1px at 28% 64%, rgba(215, 235, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 37% 69%, rgba(240, 248, 255, 0.82), transparent),
+    radial-gradient(1.1px 1.1px at 46% 65%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.6px 1.6px at 55% 70%, rgba(230, 242, 255, 0.84), transparent),
+    radial-gradient(1px 1px at 64% 66%, rgba(220, 235, 255, 0.68), transparent),
+    radial-gradient(2.1px 2.1px at 74% 71%, rgba(235, 245, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 83% 68%, rgba(255, 255, 255, 0.76), transparent),
+    radial-gradient(1.5px 1.5px at 92% 73%, rgba(245, 250, 255, 0.82), transparent),
+    radial-gradient(1.7px 1.7px at 7% 77%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.1px 1.1px at 16% 81%, rgba(220, 235, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 25% 78%, rgba(240, 248, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 34% 83%, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.6px 1.6px at 44% 79%, rgba(225, 240, 255, 0.84), transparent),
+    radial-gradient(1.1px 1.1px at 53% 84%, rgba(215, 235, 255, 0.68), transparent),
+    radial-gradient(1.8px 1.8px at 62% 81%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 71% 86%, rgba(235, 245, 255, 0.76), transparent),
+    radial-gradient(1.5px 1.5px at 81% 83%, rgba(245, 250, 255, 0.84), transparent),
+    radial-gradient(1.1px 1.1px at 89% 88%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.4px 1.4px at 96% 84%, rgba(225, 240, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 10% 92%, rgba(235, 245, 255, 0.76), transparent),
+    radial-gradient(1.8px 1.8px at 21% 95%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1px 1px at 31% 92%, rgba(215, 235, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 41% 96%, rgba(240, 248, 255, 0.82), transparent),
+    radial-gradient(1.1px 1.1px at 50% 93%, rgba(255, 255, 255, 0.74), transparent),
+    radial-gradient(1.7px 1.7px at 59% 97%, rgba(225, 240, 255, 0.86), transparent),
+    radial-gradient(1px 1px at 68% 94%, rgba(235, 245, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 78% 96%, rgba(245, 250, 255, 0.84), transparent),
+    radial-gradient(1.2px 1.2px at 87% 94%, rgba(255, 255, 255, 0.76), transparent),
+    radial-gradient(1.4px 1.4px at 94% 97%, rgba(230, 242, 255, 0.8), transparent),
     linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%) !important;
   background-color: #08122b !important;
   color: #eef3ff !important;
@@ -50,7 +101,6 @@ body.board-black {
   padding: 20px 14px 100px;
 }
 
-/* ③ 背景の流れ星 */
 body.board-black::before,
 body.board-black::after {
   content: "";
@@ -92,13 +142,11 @@ body.board-black::after {
   100% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
 }
 
-/* ④ 間の区切り線（<hr>）をすべて消す */
 hr {
   display: none !important;
   border: none !important;
 }
 
-/* ⑤ 2レス目以降（#postList .post）：罫線なしのノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -117,7 +165,6 @@ body.board-black .post:not(.first) {
     0 0 18px rgba(185, 212, 255, 0.15) !important;
 }
 
-/* ⑥ 2レス目以降：セロハンテープ風の2行見出し（1行目：番号: 名前 / 2行目：日時） */
 #postList .post .post-head,
 .post:not(.first) .post-head {
   position: absolute !important;
@@ -186,7 +233,6 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
 }
 
-/* ⑦ 1レス目（.post.first）：見出しを隠して「編集中」の中央上にNoto Emojiの白黒🛵を置く */
 .post.first {
   position: relative !important;
   background: transparent !important;
@@ -251,7 +297,7 @@ body.board-black .post:not(.first) {
   background: transparent !important;
   display: block !important;
   color: #f4f8ff !important;
-  font-size: 15.5px !important;
+  font-size: 15px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
@@ -264,7 +310,6 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* ⑧ ナビゲーション：左寄せ＋小さめの白黒記号・文字のバランス調整 */
 .btn-spacing {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -313,7 +358,6 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑨ [ ] や削除・管理・編集の文字を消して、Twemoji対象外の白黒記号だけを並べる */
 .post-actions {
   display: flex !important;
   justify-content: flex-end !important;
@@ -355,7 +399,6 @@ body.board-black .post:not(.first) {
   font-size: 11.5px !important;
 }
 
-/* ⑩ 本文・操作ボタンの整頓 */
 .post .post-body p.line-text {
   border: none !important;
   border-bottom: none !important;
@@ -365,8 +408,8 @@ body.board-black .post:not(.first) {
 
 #postList .post .post-body p.line-text {
   margin: 8px 0 14px;
-  font-size: 15px !important;
-  line-height: 28px;
+  font-size: 14.5px !important;
+  line-height: 27.5px;
 }
 
 #postList .post .post-actions {
