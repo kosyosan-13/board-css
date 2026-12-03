@@ -6,7 +6,7 @@ html, body, body *, input, textarea, select, button, a {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
 }
 
-/* ② 宵闇の深いネイビー背景＋全体に散らした星屑＋右上のぼんやりした月 */
+/* ② 宵闇の深いネイビー背景＋満天の星屑＋右上のぼんやりした月 */
 body.board-black {
   position: relative;
   min-height: 100vh;
@@ -19,32 +19,60 @@ body.board-black {
       transparent 180px
     ),
     /* 上部エリア */
-    radial-gradient(2px 2px at 6% 3%, rgba(255, 255, 255, 0.92), transparent),
-    radial-gradient(1.5px 1.5px at 24% 5%, rgba(235, 245, 255, 0.8), transparent),
-    radial-gradient(2px 2px at 46% 2%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 68% 6%, rgba(225, 240, 255, 0.78), transparent),
-    radial-gradient(1.8px 1.8px at 14% 14%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 36% 16%, rgba(220, 235, 255, 0.76), transparent),
-    radial-gradient(2px 2px at 57% 12%, rgba(245, 250, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 93% 19%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(2px 2px at 5% 3%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.5px 1.5px at 14% 6%, rgba(235, 245, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 24% 2%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.8px 1.8px at 34% 7%, rgba(220, 235, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 45% 3%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.6px 1.6px at 56% 8%, rgba(245, 250, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 67% 4%, rgba(225, 240, 255, 0.76), transparent),
+    radial-gradient(1.5px 1.5px at 9% 13%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.2px 1.2px at 21% 15%, rgba(220, 235, 255, 0.74), transparent),
+    radial-gradient(1.8px 1.8px at 32% 12%, rgba(245, 250, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 44% 17%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.6px 1.6px at 58% 14%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.4px 1.4px at 94% 18%, rgba(255, 255, 255, 0.82), transparent),
     /* 中部エリア */
-    radial-gradient(2px 2px at 8% 30%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 28% 34%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(2px 2px at 6% 24%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 17% 27%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.6px 1.6px at 28% 23%, rgba(245, 250, 255, 0.86), transparent),
+    radial-gradient(1.2px 1.2px at 39% 29%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.8px 1.8px at 51% 25%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 74% 28%, rgba(225, 240, 255, 0.78), transparent),
+    radial-gradient(1.5px 1.5px at 89% 31%, rgba(255, 255, 255, 0.84), transparent),
+    radial-gradient(1.4px 1.4px at 11% 36%, rgba(240, 248, 255, 0.82), transparent),
+    radial-gradient(1.8px 1.8px at 23% 39%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 35% 35%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.5px 1.5px at 47% 41%, rgba(255, 255, 255, 0.84), transparent),
     radial-gradient(2.2px 2.2px at 65% 37%, rgba(225, 240, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 85% 42%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(2px 2px at 15% 48%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 43% 52%, rgba(235, 245, 255, 0.78), transparent),
-    radial-gradient(2px 2px at 73% 56%, rgba(245, 250, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 91% 62%, rgba(220, 235, 255, 0.78), transparent),
+    radial-gradient(1.4px 1.4px at 82% 43%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.2px 1.2px at 93% 46%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.8px 1.8px at 7% 49%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 19% 52%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.6px 1.6px at 31% 48%, rgba(245, 250, 255, 0.86), transparent),
+    radial-gradient(1.2px 1.2px at 43% 54%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.6px 1.6px at 56% 51%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.8px 1.8px at 72% 56%, rgba(245, 250, 255, 0.88), transparent),
+    radial-gradient(1.4px 1.4px at 86% 59%, rgba(220, 235, 255, 0.8), transparent),
     /* 下部エリア */
-    radial-gradient(2px 2px at 10% 71%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 33% 75%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(2px 2px at 9% 64%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 22% 67%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.6px 1.6px at 36% 63%, rgba(245, 250, 255, 0.86), transparent),
+    radial-gradient(1.2px 1.2px at 49% 68%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.6px 1.6px at 62% 66%, rgba(255, 255, 255, 0.86), transparent),
     radial-gradient(2.2px 2.2px at 78% 73%, rgba(235, 245, 255, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 19% 85%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(2px 2px at 55% 88%, rgba(225, 240, 255, 0.88), transparent),
-    radial-gradient(1.5px 1.5px at 86% 90%, rgba(240, 248, 255, 0.82), transparent),
-    radial-gradient(1.8px 1.8px at 38% 96%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1.5px 1.5px at 74% 97%, rgba(230, 242, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 91% 75%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.8px 1.8px at 13% 79%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 27% 82%, rgba(220, 235, 255, 0.76), transparent),
+    radial-gradient(1.5px 1.5px at 41% 78%, rgba(240, 248, 255, 0.84), transparent),
+    radial-gradient(1.2px 1.2px at 54% 84%, rgba(235, 245, 255, 0.78), transparent),
+    radial-gradient(1.8px 1.8px at 69% 83%, rgba(225, 240, 255, 0.88), transparent),
+    radial-gradient(1.5px 1.5px at 84% 88%, rgba(240, 248, 255, 0.84), transparent),
+    radial-gradient(1.2px 1.2px at 18% 92%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.6px 1.6px at 35% 95%, rgba(220, 235, 255, 0.86), transparent),
+    radial-gradient(1.4px 1.4px at 58% 93%, rgba(255, 255, 255, 0.84), transparent),
+    radial-gradient(1.6px 1.6px at 76% 96%, rgba(230, 242, 255, 0.86), transparent),
+    radial-gradient(1.4px 1.4px at 90% 97%, rgba(255, 255, 255, 0.82), transparent),
     linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%) !important;
   background-color: #08122b !important;
   color: #eef3ff !important;
@@ -254,7 +282,7 @@ body.board-black .post:not(.first) {
   background: transparent !important;
   display: block !important;
   color: #f4f8ff !important;
-  font-size: 16px !important;
+  font-size: 15.8px !important;
   letter-spacing: 0.08em !important;
   line-height: 1.85 !important;
   text-align: center !important;
@@ -328,62 +356,4 @@ body.board-black .post:not(.first) {
 }
 
 .post-actions a {
-  font-size: 0 !important;
-  color: transparent !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-width: 18px !important;
-  height: 18px !important;
-}
-
-.post-actions a::before {
-  font-family: "Klee One", sans-serif !important;
-  font-size: 12px !important;
-  line-height: 1 !important;
-  color: rgba(225, 238, 255, 0.85) !important;
-}
-
-.post-actions a.edit::before {
-  content: "✎" !important;
-}
-
-.post-actions a.delete::before {
-  content: "✕" !important;
-  font-size: 11px !important;
-}
-
-.post-actions a[href*="thread-setting"]::before {
-  content: "❖" !important;
-  font-size: 11.5px !important;
-}
-
-/* ⑩ 本文・操作ボタンの整頓 */
-.post .post-body p.line-text {
-  border: none !important;
-  border-bottom: none !important;
-  text-decoration: none !important;
-  background: transparent !important;
-}
-
-#postList .post .post-body p.line-text {
-  margin: 8px 0 14px;
-  font-size: 15.5px !important;
-  line-height: 29px;
-}
-
-#postList .post .post-actions {
-  margin-top: 14px;
-}
-
-a {
-  color: #a8cbff;
-}
-
-a:hover {
-  color: #e0edff;
-}
-
-.post *, a {
-  text-decoration: none !important;
-}
+  font-
