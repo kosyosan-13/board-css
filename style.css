@@ -98,34 +98,49 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 100px;
+  padding: 20px 14px 220px;
 }
 
-body.board-black::before,
-body.board-black::after {
+body.board-black::before {
   content: "";
   position: fixed;
+  top: 13%;
+  left: 84%;
   width: 130px;
   height: 1.5px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(190, 220, 255, 0.45), transparent);
   border-radius: 999px;
   filter: drop-shadow(0 0 6px rgba(210, 230, 255, 0.9));
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   opacity: 0;
-}
-
-body.board-black::before {
-  top: 13%;
-  left: 84%;
   animation: shooting-star-upper 9s ease-in-out 0s infinite;
 }
 
 body.board-black::after {
-  top: 52%;
-  left: 76%;
-  width: 110px;
-  animation: shooting-star-lower 13s ease-in-out 5.5s infinite;
+  content: "";
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  width: 90%;
+  max-width: 420px;
+  height: 185px;
+  margin-left: -210px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 190' fill='none'><g stroke='rgba(232,243,255,0.72)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M256 126 L263 58 L289 58 L296 126'/><path d='M259 58 Q276 50 293 58'/><path d='M266 54 L268 38 L284 38 L286 54'/><path d='M264 38 Q276 24 288 38'/><path d='M274 27 Q276 17 279 27 Q276 31 274 27'/><path d='M24 156 Q58 144 86 154 Q118 134 126 112 Q104 106 94 124 Q88 138 112 146 Q142 152 178 124 Q208 98 242 108 Q266 116 286 106 Q312 96 332 122 Q348 142 384 148'/><path d='M62 150 Q94 156 132 148 Q168 140 202 158 Q232 170 264 146 Q292 126 324 144 Q354 158 398 146'/><path d='M188 118 Q218 92 248 96 Q268 98 282 112 Q294 124 272 128 Q256 130 262 116'/></g></svg>");
+  filter: drop-shadow(0 0 8px rgba(195, 220, 255, 0.25));
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 450px) {
+  body.board-black::after {
+    left: 5%;
+    width: 90%;
+    margin-left: 0;
+  }
 }
 
 @keyframes shooting-star-upper {
@@ -133,13 +148,6 @@ body.board-black::after {
   3.5% { opacity: 1; }
   16% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
   100% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
-}
-
-@keyframes shooting-star-lower {
-  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
-  3% { opacity: 0.95; }
-  13% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
-  100% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
 }
 
 hr {
@@ -150,8 +158,9 @@ hr {
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
+  z-index: 2 !important;
   display: block !important;
-  background-color: rgba(13, 18, 31, 0.85) !important;
+  background-color: rgba(13, 18, 31, 0.88) !important;
   background-image: none !important;
   color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
@@ -195,7 +204,7 @@ body.board-black .post:not(.first) {
     0 2px 6px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
   transform: rotate(-1.5deg) !important;
-  z-index: 2 !important;
+  z-index: 3 !important;
 }
 
 #postList .post .post-head br,
@@ -235,6 +244,7 @@ body.board-black .post:not(.first) {
 
 .post.first {
   position: relative !important;
+  z-index: 2 !important;
   background: transparent !important;
   background-image: none !important;
   border: none !important;
@@ -319,6 +329,8 @@ body.board-black .post:not(.first) {
 }
 
 .btn-spacing {
+  position: relative !important;
+  z-index: 2 !important;
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: flex-start !important;
