@@ -98,14 +98,14 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 220px;
+  padding: 20px 14px 180px;
 }
 
-body.board-black::before {
+/* 流れ星2本（::before と ::after を流れ星用に維持） */
+body.board-black::before,
+body.board-black::after {
   content: "";
   position: fixed;
-  top: 13%;
-  left: 84%;
   width: 130px;
   height: 1.5px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(190, 220, 255, 0.45), transparent);
@@ -114,33 +114,19 @@ body.board-black::before {
   pointer-events: none;
   z-index: 1;
   opacity: 0;
+}
+
+body.board-black::before {
+  top: 13%;
+  left: 84%;
   animation: shooting-star-upper 9s ease-in-out 0s infinite;
 }
 
 body.board-black::after {
-  content: "";
-  position: fixed;
-  left: 50%;
-  bottom: 12px;
-  width: 90%;
-  max-width: 420px;
-  height: 185px;
-  margin-left: -210px;
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: contain;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 190' fill='none'><g stroke='rgba(232,243,255,0.72)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M256 126 L263 58 L289 58 L296 126'/><path d='M259 58 Q276 50 293 58'/><path d='M266 54 L268 38 L284 38 L286 54'/><path d='M264 38 Q276 24 288 38'/><path d='M274 27 Q276 17 279 27 Q276 31 274 27'/><path d='M24 156 Q58 144 86 154 Q118 134 126 112 Q104 106 94 124 Q88 138 112 146 Q142 152 178 124 Q208 98 242 108 Q266 116 286 106 Q312 96 332 122 Q348 142 384 148'/><path d='M62 150 Q94 156 132 148 Q168 140 202 158 Q232 170 264 146 Q292 126 324 144 Q354 158 398 146'/><path d='M188 118 Q218 92 248 96 Q268 98 282 112 Q294 124 272 128 Q256 130 262 116'/></g></svg>");
-  filter: drop-shadow(0 0 8px rgba(195, 220, 255, 0.25));
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (max-width: 450px) {
-  body.board-black::after {
-    left: 5%;
-    width: 90%;
-    margin-left: 0;
-  }
+  top: 52%;
+  left: 76%;
+  width: 110px;
+  animation: shooting-star-lower 13s ease-in-out 5.5s infinite;
 }
 
 @keyframes shooting-star-upper {
@@ -150,17 +136,68 @@ body.board-black::after {
   100% { transform: translate(-420px, 280px) rotate(-35deg); opacity: 0; }
 }
 
-hr {
-  display: none !important;
-  border: none !important;
+@keyframes shooting-star-lower {
+  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+  3% { opacity: 0.95; }
+  13% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
+  100% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
 }
 
+/* ページ下部背面の灯台＆波線（hr / フッター要素などを利用して安全に配置） */
+hr {
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 24px !important;
+  width: 24px !important;
+  height: 78px !important;
+  margin: 0 0 0 36px !important;
+  border: 1.5px solid rgba(232, 243, 255, 0.65) !important;
+  border-bottom: none !important;
+  border-radius: 6px 6px 0 0 !important;
+  background: transparent !important;
+  box-shadow:
+    0 -14px 0 -4px transparent,
+    0 -16px 0 -3px rgba(232, 243, 255, 0.65),
+    0 0 8px rgba(195, 220, 255, 0.2) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+hr::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -28px !important;
+  left: 50% !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin-left: -5px !important;
+  border: 1.5px solid rgba(238, 246, 255, 0.78) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 8px rgba(220, 238, 255, 0.55) !important;
+}
+
+hr::after {
+  content: "" !important;
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 34px !important;
+  border-top: 1.5px solid rgba(232, 243, 255, 0.65) !important;
+  border-radius: 60% 40% 0 0 / 18px 14px 0 0 !important;
+  background: linear-gradient(180deg, rgba(165, 198, 245, 0.12) 0%, rgba(7, 14, 33, 0.65) 100%) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+/* ノート枠を灯台＆波より前面（z-index: 2）に配置 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
   z-index: 2 !important;
   display: block !important;
-  background-color: rgba(13, 18, 31, 0.88) !important;
+  background-color: rgba(13, 18, 31, 0.9) !important;
   background-image: none !important;
   color: #f2f5fa !important;
   border: 1.5px solid rgba(195, 218, 255, 0.35) !important;
