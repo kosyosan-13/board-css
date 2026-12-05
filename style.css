@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&display=swap');
 
 html, body, body *, input, textarea, select, button, a {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
@@ -98,9 +98,10 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 150px;
+  padding: 20px 14px 130px;
 }
 
+/* 流れ星2本（画面に浮かぶ流れ星は fixed のまま） */
 body.board-black::before,
 body.board-black::after {
   content: "";
@@ -142,12 +143,12 @@ body.board-black::after {
   100% { transform: translate(-400px, 240px) rotate(-35deg); opacity: 0; }
 }
 
-/* 灯台の塔身（下広がりの台形＋灯室） */
+/* 灯台の塔身（スクロールでついてこないよう absolute / relative に変更） */
 hr {
   display: block !important;
-  position: fixed !important;
+  position: absolute !important;
   left: 50% !important;
-  bottom: 24px !important;
+  bottom: 26px !important;
   width: 18px !important;
   height: 54px !important;
   margin: 0 0 0 42px !important;
@@ -176,13 +177,13 @@ hr::before {
   pointer-events: none !important;
 }
 
-/* 下部の波線 */
+/* 下部の波線（ページ最下部に固定配置・スクロール追従なし） */
 hr::after {
   content: "" !important;
-  position: fixed !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  position: absolute !important;
+  left: calc(-50vw - 42px) !important;
+  right: -50vw !important;
+  bottom: -26px !important;
   height: 28px !important;
   border-top: 1.4px solid rgba(232, 243, 255, 0.58) !important;
   border-radius: 55% 45% 0 0 / 14px 10px 0 0 !important;
