@@ -492,22 +492,33 @@ a:hover {
 
 /* =========================
    ページ最下部の灯台＆波イラスト
-   （スクロール追従なし・変な隙間を作らない配置）
+   （スクロール追従なし・背面 z-index: 0）
    ========================= */
 body.board-black {
   padding-bottom: 40px !important;
 }
 
-#board-footer {
-  position: relative !important;
-  z-index: 2 !important;
+#board-footer,
+.per-page {
+  position: relative;
+  z-index: 2;
 }
+
 #board-footer::after {
   content: "" !important;
   display: block !important;
-  width: 300px !important;
-  height: 120px !important;
-  margin: 16px auto 0 !important;
-  border: 1px dashed rgba(255, 255, 255, 0.6) !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: 190px !important;
+  margin: 18px auto 0 !important;
+  background-color: transparent !important;
+  background-image: url("https://kosyosan-13.github.io/board-css/154539ed-7df1-4f33-b219-f8a13cfe9b34.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center bottom !important;
+  background-size: contain !important;
+  filter: invert(1) drop-shadow(0 0 8px rgba(200, 225, 255, 0.35)) !important;
+  opacity: 0.85 !important;
   pointer-events: none !important;
+  position: relative !important;
+  z-index: 0 !important;
 }
