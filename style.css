@@ -483,7 +483,7 @@ a:hover {
 }
 
 /* =========================
-   「TOP / スレッド一覧」の上：灯台＆波＋ランプの明かり
+   「↑ |前|次...」のすぐ上：灯台＆波＋ランプの明かり
    （淡め＆少し右寄り）
    ========================= */
 #postList,
@@ -496,16 +496,17 @@ a:hover {
 .btn-spacing:last-of-type {
   position: relative !important;
   z-index: 2 !important;
-  margin-top: 24px !important;
-  margin-bottom: 205px !important;
+  /* 灯台＆波が入るスペースをナビの上に確保 */
+  margin-top: 205px !important;
+  margin-bottom: 16px !important;
 }
 
 .btn-spacing:last-of-type::before {
   content: "" !important;
   position: absolute !important;
   left: 50% !important;
-  top: 28px !important;
-  /* 中央基準から右へ約1cm（35px）寄せる */
+  /* ナビ（↑|前|次...）のすぐ上に配置 */
+  top: -192px !important;
   transform: translateX(calc(-50% + 35px)) !important;
   width: 274px !important;
   height: 195px !important;
@@ -520,8 +521,7 @@ a:hover {
   content: "" !important;
   position: absolute !important;
   left: 50% !important;
-  top: 28px !important;
-  /* ::beforeと同じ位置に揃える */
+  top: -192px !important;
   transform: translateX(calc(-50% + 35px)) !important;
   width: 274px !important;
   height: 195px !important;
@@ -529,4 +529,3 @@ a:hover {
   z-index: 0 !important;
   background: radial-gradient(circle at 180px 37px, rgba(255, 236, 180, 0.26), transparent 34px) !important;
 }
-
