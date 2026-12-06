@@ -98,7 +98,7 @@ body.board-black {
   color: #eef3ff !important;
   line-height: 1.9;
   margin: 0;
-  padding: 20px 14px 20px;
+  padding: 20px 14px 36px;
 }
 
 /* 流れ星2本 */
@@ -148,9 +148,7 @@ hr {
   border: none !important;
 }
 
-/* =========================
-   基本のノート枠（前面 z-index: 2）
-   ========================= */
+/* 基本のノート枠 */
 body.board-black #postList .post,
 body.board-black .post:not(.first) {
   position: relative !important;
@@ -204,12 +202,7 @@ body.board-black .post:not(.first) {
   z-index: 3 !important;
 }
 
-/* =========================
-   投稿する人ごとのカラー設定
-   （新しい投稿が増えたら #r13 などを追加してね）
-   ========================= */
-
-/* ① 坂田銀時（淡い銀紫・藤色カラー） */
+/* 投稿する人ごとのカラー設定 */
 #r4, #r5, #r6, #r8 {
   border-color: rgba(210, 198, 248, 0.48) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(195, 180, 245, 0.18) !important;
@@ -219,7 +212,6 @@ body.board-black .post:not(.first) {
   color: #1f1938 !important;
 }
 
-/* ② 土方十四郎（深い蒼・氷青カラー） */
 #r7, #r12 {
   border-color: rgba(155, 210, 255, 0.48) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(130, 195, 255, 0.18) !important;
@@ -229,7 +221,6 @@ body.board-black .post:not(.first) {
   color: #10243d !important;
 }
 
-/* ③ 近藤勲（淡い琥珀・シャンパンゴールドカラー） */
 #r9 {
   border-color: rgba(245, 222, 175, 0.45) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(240, 210, 150, 0.15) !important;
@@ -239,9 +230,6 @@ body.board-black .post:not(.first) {
   color: #332712 !important;
 }
 
-/* =========================
-   付箋内のテキスト調整
-   ========================= */
 #postList .post .post-head br,
 .post:not(.first) .post-head br {
   display: none !important;
@@ -278,9 +266,6 @@ body.board-black .post:not(.first) {
   box-shadow: none !important;
 }
 
-/* =========================
-   1レス目（タイトル＋原付）
-   ========================= */
 .post.first {
   position: relative !important;
   z-index: 2 !important;
@@ -367,9 +352,6 @@ body.board-black .post:not(.first) {
   opacity: 0.75;
 }
 
-/* =========================
-   ナビ・ボタン・本文
-   ========================= */
 .btn-spacing {
   position: relative !important;
   z-index: 2 !important;
@@ -490,35 +472,8 @@ a:hover {
   text-decoration: none !important;
 }
 
-/* =========================
-   ページ最下部の灯台＆波イラスト
-   （スクロール追従なし・背面 z-index: 0）
-   ========================= */
-body.board-black {
-  padding-bottom: 40px !important;
-}
-
 #board-footer,
 .per-page {
   position: relative;
   z-index: 2;
-}
-
-#board-footer::after {
-  content: "" !important;
-  display: block !important;
-  width: 100% !important;
-  max-width: 440px !important;
-  height: 190px !important;
-  margin: 18px auto 0 !important;
-  background-color: transparent !important;
-  background-image: url("https://kosyosan-13.github.io/board-css/154539ed-7df1-4f33-b219-f8a13cfe9b34.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center bottom !important;
-  background-size: contain !important;
-  filter: invert(1) drop-shadow(0 0 8px rgba(200, 225, 255, 0.35)) !important;
-  opacity: 0.85 !important;
-  pointer-events: none !important;
-  position: relative !important;
-  z-index: 0 !important;
 }
