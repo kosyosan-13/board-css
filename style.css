@@ -492,8 +492,12 @@ a:hover {
 
 /* =========================
    ページ最下部の灯台＆波イラスト
-   （スクロール追従なし・背面 z-index: 0）
+   （スクロール追従なし・変な隙間を作らない配置）
    ========================= */
+body.board-black {
+  padding-bottom: 40px !important;
+}
+
 #board-footer,
 .per-page {
   position: relative;
@@ -504,10 +508,11 @@ a:hover {
   content: "";
   display: block;
   width: 100%;
-  max-width: 460px;
-  height: 210px;
-  margin: 12px auto -160px;
-  background-image: url("https://kosyosan-13.github.io/board-css/154539ed-7df1-4f33-b219-f8a13cfe9b34.png");
+  max-width: 440px;
+  height: 190px;
+  margin: 18px auto 0;
+  background-color: transparent;
+  background-image: url("https://kosyosan-13.github.io/board-css/lighthouse.png");
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: contain;
