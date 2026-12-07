@@ -224,6 +224,24 @@ body.board-black .post:not(.first) .post-head {
   z-index: 3 !important;
 }
 
+/* 付箋全体・上の行（レス番号＆名前）の文字色を薄めグレーに統一 */
+body.board-black #postList .post .post-head,
+body.board-black .post:not(.first) .post-head,
+#postList .post .post-head .post-no,
+#postList .post .post-head .name,
+.post:not(.first) .post-head .post-no,
+.post:not(.first) .post-head .name {
+  color: rgba(95, 107, 124, 0.86) !important;
+}
+
+/* 日時も同じトーンの薄めグレーに揃える */
+#postList .post .post-head .time,
+.post:not(.first) .post-head .time {
+  color: rgba(95, 107, 124, 0.72) !important;
+  opacity: 1 !important;
+}
+
+
 /* =========================
    投稿する人ごとのカラー設定
    ========================= */
