@@ -497,7 +497,7 @@ a:hover {
   --c: #9db3dc;
   position: relative !important;
   z-index: 1 !important;
-  margin-top: 235px !important;
+  margin-top: 295px !important;
   margin-bottom: 18px !important;
 }
 
@@ -505,8 +505,8 @@ a:hover {
   content: "" !important;
   position: absolute !important;
   right: auto !important;
-  left: 69px !important;
-  top: -215px !important;
+  left: 0px !important;
+  top: -200px !important;
   width: 312px !important;
   height: 195px !important;
   background: var(--c) !important;
@@ -522,8 +522,8 @@ a:hover {
   content: "" !important;
   position: absolute !important;
   right: auto !important;
-  left: 69px !important;
-  top: -215px !important;
+  left: 0px !important;
+  top: -200px !important;
   width: 312px !important;
   height: 195px !important;
   transform-origin: center bottom !important;
