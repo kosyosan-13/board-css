@@ -228,15 +228,15 @@ body.board-black .post:not(.first) .post-head {
    投稿する人ごとのカラー設定
    ========================= */
 
-/* 坂田銀時カラー（淡い藤色・銀紫） */
+/* Aグループ：シルバーグレー（ピンク気なしの落ち着いた灰銀） */
 body.board-black #postList #r2.post,
 body.board-black #postList #r4.post,
 body.board-black #postList #r6.post,
 body.board-black #postList #r8.post,
 body.board-black #postList #r10.post,
 body.board-black #postList #r12.post {
-  border-color: rgba(210, 194, 255, 0.58) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(195, 176, 255, 0.24) !important;
+  border-color: rgba(185, 198, 218, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(180, 195, 218, 0.20) !important;
 }
 body.board-black #postList #r2.post .post-head,
 body.board-black #postList #r4.post .post-head,
@@ -244,19 +244,19 @@ body.board-black #postList #r6.post .post-head,
 body.board-black #postList #r8.post .post-head,
 body.board-black #postList #r10.post .post-head,
 body.board-black #postList #r12.post .post-head {
-  background: linear-gradient(135deg, rgba(242, 234, 255, 0.88), rgba(208, 192, 250, 0.74)) !important;
-  color: #20173b !important;
+  background: linear-gradient(135deg, rgba(226, 232, 240, 0.90), rgba(186, 196, 210, 0.78)) !important;
+  color: #1e2530 !important;
 }
 
-/* 土方十四郎カラー（氷青・深い蒼） */
+/* Bグループ：アイスブルー（澄んだ青系） */
 body.board-black #postList #r3.post,
 body.board-black #postList #r5.post,
 body.board-black #postList #r7.post,
 body.board-black #postList #r9.post,
 body.board-black #postList #r11.post,
 body.board-black #postList #r13.post {
-  border-color: rgba(145, 208, 255, 0.58) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(125, 195, 255, 0.24) !important;
+  border-color: rgba(125, 185, 255, 0.58) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(110, 180, 255, 0.24) !important;
 }
 body.board-black #postList #r3.post .post-head,
 body.board-black #postList #r5.post .post-head,
@@ -264,45 +264,10 @@ body.board-black #postList #r7.post .post-head,
 body.board-black #postList #r9.post .post-head,
 body.board-black #postList #r11.post .post-head,
 body.board-black #postList #r13.post .post-head {
-  background: linear-gradient(135deg, rgba(214, 240, 255, 0.88), rgba(164, 212, 252, 0.74)) !important;
+  background: linear-gradient(135deg, rgba(207, 232, 255, 0.90), rgba(147, 197, 253, 0.76)) !important;
   color: #0e233d !important;
 }
 
-#postList .post .post-head br,
-.post:not(.first) .post-head br {
-  display: none !important;
-}
-
-#postList .post .post-head .post-no,
-#postList .post .post-head .name,
-.post:not(.first) .post-head .post-no,
-.post:not(.first) .post-head .name {
-  display: inline !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  white-space: nowrap !important;
-  color: inherit !important;
-  background: none !important;
-  box-shadow: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-#postList .post .post-head .time,
-.post:not(.first) .post-head .time {
-  display: block !important;
-  font-size: 9.5px !important;
-  font-weight: 400 !important;
-  line-height: 1.3 !important;
-  white-space: nowrap !important;
-  opacity: 0.82 !important;
-  color: inherit !important;
-  margin-top: 1px !important;
-  padding: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
 
 /* =========================
    1レス目（タイトル＋原付）
