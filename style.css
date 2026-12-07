@@ -10,89 +10,6 @@ body.board-black {
   overflow-x: hidden;
   background:
     radial-gradient(circle at 86% 120px, rgba(248, 251, 255, 0.58) 0px, rgba(220, 234, 255, 0.28) 40px, rgba(180, 208, 255, 0.11) 105px, transparent 180px),
-    radial-gradient(1.8px 1.8px at 4% 2%, rgba(255, 255, 255, 0.92), transparent),
-    radial-gradient(1.1px 1.1px at 11% 5%, rgba(235, 245, 255, 0.72), transparent),
-    radial-gradient(1.5px 1.5px at 19% 3%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 27% 7%, rgba(220, 235, 255, 0.65), transparent),
-    radial-gradient(1.9px 1.9px at 35% 2%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1.2px 1.2px at 44% 6%, rgba(240, 248, 255, 0.78), transparent),
-    radial-gradient(1px 1px at 52% 4%, rgba(225, 240, 255, 0.68), transparent),
-    radial-gradient(1.7px 1.7px at 61% 8%, rgba(255, 255, 255, 0.86), transparent),
-    radial-gradient(1.1px 1.1px at 69% 3%, rgba(235, 245, 255, 0.74), transparent),
-    radial-gradient(1.5px 1.5px at 78% 6%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(1.2px 1.2px at 95% 4%, rgba(245, 250, 255, 0.8), transparent),
-    radial-gradient(1.1px 1.1px at 7% 13%, rgba(225, 240, 255, 0.72), transparent),
-    radial-gradient(2px 2px at 15% 16%, rgba(255, 255, 255, 0.92), transparent),
-    radial-gradient(1px 1px at 23% 12%, rgba(215, 235, 255, 0.65), transparent),
-    radial-gradient(1.6px 1.6px at 32% 18%, rgba(240, 248, 255, 0.84), transparent),
-    radial-gradient(1.1px 1.1px at 41% 14%, rgba(255, 255, 255, 0.75), transparent),
-    radial-gradient(1.4px 1.4px at 50% 19%, rgba(220, 235, 255, 0.76), transparent),
-    radial-gradient(1.9px 1.9px at 59% 15%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1px 1px at 68% 20%, rgba(235, 245, 255, 0.68), transparent),
-    radial-gradient(1.3px 1.3px at 92% 17%, rgba(255, 255, 255, 0.78), transparent),
-    radial-gradient(1.7px 1.7px at 5% 24%, rgba(255, 255, 255, 0.86), transparent),
-    radial-gradient(1.1px 1.1px at 13% 28%, rgba(220, 235, 255, 0.7), transparent),
-    radial-gradient(1.4px 1.4px at 22% 25%, rgba(245, 250, 255, 0.82), transparent),
-    radial-gradient(1px 1px at 30% 30%, rgba(255, 255, 255, 0.68), transparent),
-    radial-gradient(1.8px 1.8px at 39% 26%, rgba(235, 245, 255, 0.86), transparent),
-    radial-gradient(1.1px 1.1px at 48% 31%, rgba(215, 235, 255, 0.66), transparent),
-    radial-gradient(1.5px 1.5px at 57% 27%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(1.2px 1.2px at 66% 32%, rgba(225, 240, 255, 0.74), transparent),
-    radial-gradient(1.6px 1.6px at 75% 29%, rgba(245, 250, 255, 0.84), transparent),
-    radial-gradient(1px 1px at 84% 26%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.4px 1.4px at 94% 31%, rgba(235, 245, 255, 0.8), transparent),
-    radial-gradient(1.2px 1.2px at 8% 36%, rgba(235, 245, 255, 0.76), transparent),
-    radial-gradient(2px 2px at 17% 40%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 26% 37%, rgba(220, 235, 255, 0.66), transparent),
-    radial-gradient(1.5px 1.5px at 35% 42%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(1.1px 1.1px at 45% 38%, rgba(240, 248, 255, 0.72), transparent),
-    radial-gradient(1.7px 1.7px at 54% 43%, rgba(255, 255, 255, 0.86), transparent),
-    radial-gradient(2.2px 2.2px at 65% 38%, rgba(225, 240, 255, 0.92), transparent),
-    radial-gradient(1.1px 1.1px at 74% 41%, rgba(215, 235, 255, 0.68), transparent),
-    radial-gradient(1.5px 1.5px at 83% 45%, rgba(255, 255, 255, 0.84), transparent),
-    radial-gradient(1.2px 1.2px at 92% 39%, rgba(235, 245, 255, 0.76), transparent),
-    radial-gradient(1.8px 1.8px at 6% 49%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1px 1px at 14% 53%, rgba(220, 235, 255, 0.68), transparent),
-    radial-gradient(1.4px 1.4px at 24% 50%, rgba(240, 248, 255, 0.8), transparent),
-    radial-gradient(1.1px 1.1px at 33% 55%, rgba(255, 255, 255, 0.72), transparent),
-    radial-gradient(1.6px 1.6px at 42% 51%, rgba(225, 240, 255, 0.84), transparent),
-    radial-gradient(1px 1px at 51% 56%, rgba(215, 235, 255, 0.66), transparent),
-    radial-gradient(1.5px 1.5px at 60% 52%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(1.2px 1.2px at 69% 57%, rgba(235, 245, 255, 0.74), transparent),
-    radial-gradient(1.9px 1.9px at 78% 54%, rgba(245, 250, 255, 0.88), transparent),
-    radial-gradient(1.1px 1.1px at 87% 59%, rgba(255, 255, 255, 0.72), transparent),
-    radial-gradient(1.4px 1.4px at 95% 53%, rgba(220, 235, 255, 0.78), transparent),
-    radial-gradient(1.2px 1.2px at 9% 63%, rgba(225, 240, 255, 0.74), transparent),
-    radial-gradient(1.9px 1.9px at 18% 67%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1px 1px at 28% 64%, rgba(215, 235, 255, 0.66), transparent),
-    radial-gradient(1.5px 1.5px at 37% 69%, rgba(240, 248, 255, 0.82), transparent),
-    radial-gradient(1.1px 1.1px at 46% 65%, rgba(255, 255, 255, 0.72), transparent),
-    radial-gradient(1.6px 1.6px at 55% 70%, rgba(230, 242, 255, 0.84), transparent),
-    radial-gradient(1px 1px at 64% 66%, rgba(220, 235, 255, 0.68), transparent),
-    radial-gradient(2.1px 2.1px at 74% 71%, rgba(235, 245, 255, 0.9), transparent),
-    radial-gradient(1.2px 1.2px at 83% 68%, rgba(255, 255, 255, 0.76), transparent),
-    radial-gradient(1.5px 1.5px at 92% 73%, rgba(245, 250, 255, 0.82), transparent),
-    radial-gradient(1.7px 1.7px at 7% 77%, rgba(255, 255, 255, 0.86), transparent),
-    radial-gradient(1.1px 1.1px at 16% 81%, rgba(220, 235, 255, 0.7), transparent),
-    radial-gradient(1.4px 1.4px at 25% 78%, rgba(240, 248, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 34% 83%, rgba(255, 255, 255, 0.68), transparent),
-    radial-gradient(1.6px 1.6px at 44% 79%, rgba(225, 240, 255, 0.84), transparent),
-    radial-gradient(1.1px 1.1px at 53% 84%, rgba(215, 235, 255, 0.68), transparent),
-    radial-gradient(1.8px 1.8px at 62% 81%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1.2px 1.2px at 71% 86%, rgba(235, 245, 255, 0.76), transparent),
-    radial-gradient(1.5px 1.5px at 81% 83%, rgba(245, 250, 255, 0.84), transparent),
-    radial-gradient(1.1px 1.1px at 89% 88%, rgba(255, 255, 255, 0.72), transparent),
-    radial-gradient(1.4px 1.4px at 96% 84%, rgba(225, 240, 255, 0.8), transparent),
-    radial-gradient(1.2px 1.2px at 10% 92%, rgba(235, 245, 255, 0.76), transparent),
-    radial-gradient(1.8px 1.8px at 21% 95%, rgba(255, 255, 255, 0.88), transparent),
-    radial-gradient(1px 1px at 31% 92%, rgba(215, 235, 255, 0.66), transparent),
-    radial-gradient(1.5px 1.5px at 41% 96%, rgba(240, 248, 255, 0.82), transparent),
-    radial-gradient(1.1px 1.1px at 50% 93%, rgba(255, 255, 255, 0.74), transparent),
-    radial-gradient(1.7px 1.7px at 59% 97%, rgba(225, 240, 255, 0.86), transparent),
-    radial-gradient(1px 1px at 68% 94%, rgba(235, 245, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 78% 96%, rgba(245, 250, 255, 0.84), transparent),
-    radial-gradient(1.2px 1.2px at 87% 94%, rgba(255, 255, 255, 0.76), transparent),
-    radial-gradient(1.4px 1.4px at 94% 97%, rgba(230, 242, 255, 0.8), transparent),
     linear-gradient(180deg, #08122b 0%, #0f214a 55%, #070e21 100%) !important;
   background-color: #08122b !important;
   color: #eef3ff !important;
@@ -101,9 +18,80 @@ body.board-black {
   padding: 20px 14px 36px;
 }
 
-/* 流れ星2本 */
-body.board-black::before,
+/* 静止した星（3種類の大きさ・ページ全体に散らす） */
+body.board-black::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 14px 22px, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 58px 140px, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 97px 61px, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 131px 198px, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 173px 87px, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 205px 12px, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 38px 185px, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 152px 129px, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 189px 166px, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 77px 103px, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 45px 70px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 120px 230px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 290px 160px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 180px 290px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 60px 250px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 260px 310px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, #ffe9b8, transparent),
+    radial-gradient(2px 2px at 300px 60px, #ffe9b8, transparent),
+    radial-gradient(2px 2px at 400px 300px, #ffe9b8, transparent),
+    radial-gradient(2px 2px at 220px 400px, #ffe9b8, transparent),
+    radial-gradient(2px 2px at 40px 380px, #ffe9b8, transparent);
+  background-size:
+    223px 223px, 223px 223px, 223px 223px, 223px 223px, 223px 223px,
+    223px 223px, 223px 223px, 223px 223px, 223px 223px, 223px 223px,
+    331px 331px, 331px 331px, 331px 331px, 331px 331px, 331px 331px,
+    331px 331px, 331px 331px,
+    457px 457px, 457px 457px, 457px 457px, 457px 457px, 457px 457px;
+}
+
+/* またたく星 */
 body.board-black::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 70px 50px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 250px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 150px 300px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 340px 240px, #fff, transparent);
+  background-size: 389px 389px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.board-black::after {
+    animation: none;
+    opacity: .6;
+  }
+}
+
+/* 流れ星2本 */
+#postList {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#postList::before,
+#postList::after {
   content: "";
   position: fixed;
   width: 130px;
@@ -116,13 +104,13 @@ body.board-black::after {
   opacity: 0;
 }
 
-body.board-black::before {
+#postList::before {
   top: 13%;
   left: 84%;
   animation: shooting-star-upper 9s ease-in-out 0s infinite;
 }
 
-body.board-black::after {
+#postList::after {
   top: 52%;
   left: 76%;
   width: 110px;
@@ -171,8 +159,8 @@ body.board-black .post:not(.first) {
 }
 
 /* 基本の付箋 */
-#postList .post .post-head,
-.post:not(.first) .post-head {
+body.board-black #postList .post .post-head,
+body.board-black .post:not(.first) .post-head {
   position: absolute !important;
   top: -13px !important;
   left: 10px !important;
@@ -205,33 +193,48 @@ body.board-black .post:not(.first) {
 }
 
 /* =========================
-   投稿する人ごとのカラー設定
+   投稿する人ごとのカラー設定（優先度強化済み）
+   ※レス番号に応じて #r2, #r3... を入れ替えてね！
    ========================= */
-#r4, #r5, #r6, #r8 {
-  border-color: rgba(210, 198, 248, 0.48) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(195, 180, 245, 0.18) !important;
+
+/* 坂田銀時カラー（淡い藤色・銀紫） */
+body.board-black #postList #r2.post,
+body.board-black #postList #r4.post,
+body.board-black #postList #r6.post,
+body.board-black #postList #r8.post,
+body.board-black #postList #r10.post,
+body.board-black #postList #r12.post {
+  border-color: rgba(210, 194, 255, 0.58) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(195, 176, 255, 0.24) !important;
 }
-#r4 .post-head, #r5 .post-head, #r6 .post-head, #r8 .post-head {
-  background: linear-gradient(135deg, rgba(240, 234, 255, 0.82), rgba(212, 200, 246, 0.68)) !important;
-  color: #1f1938 !important;
+body.board-black #postList #r2.post .post-head,
+body.board-black #postList #r4.post .post-head,
+body.board-black #postList #r6.post .post-head,
+body.board-black #postList #r8.post .post-head,
+body.board-black #postList #r10.post .post-head,
+body.board-black #postList #r12.post .post-head {
+  background: linear-gradient(135deg, rgba(242, 234, 255, 0.88), rgba(208, 192, 250, 0.74)) !important;
+  color: #20173b !important;
 }
 
-#r7, #r12 {
-  border-color: rgba(155, 210, 255, 0.48) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(130, 195, 255, 0.18) !important;
+/* 土方十四郎カラー（氷青・深い蒼） */
+body.board-black #postList #r3.post,
+body.board-black #postList #r5.post,
+body.board-black #postList #r7.post,
+body.board-black #postList #r9.post,
+body.board-black #postList #r11.post,
+body.board-black #postList #r13.post {
+  border-color: rgba(145, 208, 255, 0.58) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(125, 195, 255, 0.24) !important;
 }
-#r7 .post-head, #r12 .post-head {
-  background: linear-gradient(135deg, rgba(218, 242, 255, 0.82), rgba(175, 216, 250, 0.68)) !important;
-  color: #10243d !important;
-}
-
-#r9 {
-  border-color: rgba(245, 222, 175, 0.45) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(240, 210, 150, 0.15) !important;
-}
-#r9 .post-head {
-  background: linear-gradient(135deg, rgba(255, 246, 224, 0.82), rgba(242, 222, 176, 0.68)) !important;
-  color: #332712 !important;
+body.board-black #postList #r3.post .post-head,
+body.board-black #postList #r5.post .post-head,
+body.board-black #postList #r7.post .post-head,
+body.board-black #postList #r9.post .post-head,
+body.board-black #postList #r11.post .post-head,
+body.board-black #postList #r13.post .post-head {
+  background: linear-gradient(135deg, rgba(214, 240, 255, 0.88), rgba(164, 212, 252, 0.74)) !important;
+  color: #0e233d !important;
 }
 
 #postList .post .post-head br,
@@ -483,10 +486,9 @@ a:hover {
 }
 
 /* =========================
-   「↑ |前|次...」のすぐ上：灯台＆波＋ランプの明かり
-   （淡め＆少し右寄り）
+   「↑ |前|次...」のすぐ上：灯台＆波＋白く淡いランプの光
+   （さらに右寄りに配置）
    ========================= */
-#postList,
 #board-footer,
 .per-page {
   position: relative !important;
@@ -496,22 +498,21 @@ a:hover {
 .btn-spacing:last-of-type {
   position: relative !important;
   z-index: 2 !important;
-  /* 灯台＆波が入るスペースをナビの上に確保 */
-  margin-top: 205px !important;
-  margin-bottom: 16px !important;
+  margin-top: 235px !important;
+  margin-bottom: 18px !important;
 }
 
 .btn-spacing:last-of-type::before {
   content: "" !important;
   position: absolute !important;
   left: 50% !important;
-  /* ナビ（↑|前|次...）のすぐ上に配置 */
-  top: -192px !important;
-  transform: translateX(calc(-50% + 35px)) !important;
+  top: -226px !important;
+  transform: translateX(calc(-50% + 58px)) scale(1.18) !important;
+  transform-origin: center top !important;
   width: 274px !important;
   height: 195px !important;
   background: var(--c, #9db3dc) !important;
-  opacity: 0.42 !important;
+  opacity: 0.28 !important;
   pointer-events: none !important;
   z-index: 0 !important;
   clip-path: path("M180.1 22.3l0.6-1.4-0.2-2.2 0.1-1.4-0.5-1.5-0.2 0-0.5 1.5 0.1 1.4-0.2 2.2 0.6 1.4zM172.9 32.4l0.4-2.3 0.9-2.2 0.9-1.4 0.9-0.9 1-0.6 1.1-0.4 1.5-0.2 1.5 0.1 1.5 0.5 1.3 0.8 0.8 0.8 1 1.3 0.8 1.7 0.5 1.6 0.1 1.2 0.2 0 0.1-3.6-0.4-1.5-0.8-1.3-1-1.1-1.6-1.1-1.8-0.5-1.8-0.2-1.8 0.3-1.7 0.6-1.5 1.1-1 1-0.9 1.2-0.5 1.5-0.1 1.2 0.2 2.4zM171.2 32.4l-0.3 1.4-0.3 2.9 0.3 3.6 0.3 1.5 0.3 0 0.3-1.5 0.3-2.9-0.3-3.6-0.3-1.4zM188.5 32.4l-0.5 1.4-0.1 1.5 0.2 2.9-0.1 2.1 0.5 1.5 0.3 0 0.4-1.5-0.1-2.1 0.2-3.6-0.6-2.2zM177 32.4l-0.4 1.4 0.2 2.9-0.2 2.9 0.4 2.2 0.2 0 0.4-1.5-0.1-3.6 0.1-2.9-0.3-1.4zM182.7 32.4l-0.2 1.4-0.1 4.4 0.4 3.6 0.2 0 0.4-2.9-0.1-5.1-0.3-1.4zM171.4 32.5l17.2 0 0.1-0.2-2.9-0.6-6.5-0.5-5.1 0.4-2.9 0.7zM164.9 43.3l5.2 0.3 13.1-0.4 7.4 0.4 4.5-0.3 0-0.2-5.1-0.9-15.5-0.2-4.5 0.1-5.1 1zM167.8 47.7l3.8 0.4 6.8-0.3 9.3 0.3 4.5-0.5 0-0.2-3.8-0.7-2.9-0.2-13.9 0.2-3.8 0.7zM172.7 48.2l-0.9 9.4-1.8 28.6-0.7 14.5-0.2 9.5 0.2 0 1.3-10.9 1.2-16.1 1.1-24.9 0-10.1zM187.1 48.2l0 10.8 0.5 13.6 2 28.2 1.1 9.4 0.2-0.1-0.1-8.7-0.8-11.3-0.8-17.6-0.8-13.6-1.1-10.7zM138.3 139.8l2.1-2.1 12.9-10.1 5-4.3 2.5-2.6 5.2-4.9 1.4-1.7 2.6-3.9-0.2-0.1-1.5 1.7-3.9 3.4-8.5 8.8-2.8 2.2-6.9 5-3.4 2.7-1.5 1.6-3.2 4.1zM190.7 110.3l3.2 2.6 8.7 9.2 11.6 10.8 5.8 4.5 6.1 2.7 6.9 2 7.1 1.3 11.9 1.4 0-0.2-21.3-4.8-5.4-1.7-4.6-1.9-3.5-2.5-3.3-2.7-10.4-9.8-5.9-6-3.3-2.7-3.4-2.5zM154.1 128.3l1.9 0.5 2 0.1 2.5-0.5 1.8-0.7 1.6-1.2 1.9-2.1 1.2-1.9 0.9-2.2-0.2-0.1-0.9 1.3-2.2 2.9-1.4 1.2-2 1.3-1.6 0.8-1.7 0.4-2.5 0.1-1.3-0.2zM169.8 110.2l1.3 1.9 1.5 1.5 1.1 0.8 1.3 0.5 2 0.3 1.3-0.2 2.1-0.7 0.7-0.3 0.2-0.4-0.1 0.3 0.7 1.1 2 2.6 1.9 1.5 1.7 0.8 1.9 0.4 1.4 0 1.4-0.4 2.3-1-0.2-0.2-1.5 0.4-2.7 0.2-1.7-0.2-1.1-0.3-1.5-0.7-1.7-1.6-2.5-4-3.5 1.3-1.1 0.1-1.7-0.2-1.6-0.6-1.7-1-1-0.8-1-1.2zM192.8 116l2.1 3.9 5.2 6.5 4 5.9 2.4 3.1 0.3-0.1-1.3-2.9-1.2-2-5.2-6.6-3.7-5.1-2.3-2.8zM165 129.7l4.5-3.1 4.6-1.9 2-1.1 1.3-1.2 1.2-2.1-0.1-0.1-0.8 1-2.2 1.5-5.1 2.6-3.2 1.8-1.2 1-1.2 1.4zM185.7 124.6l1.7 2.5 1.5 1.6 2.1 1.7 1.7 1 2.6 0.8 2.7 0.3 2.1-0.1 2.2-0.5 0-0.3-1.5 0.2-3.5-0.1-1.8-0.4-1.8-0.7-2.1-1.1-1.6-1.1-4.2-3.9zM172.9 136.9l3.9-3.2 6.7-3.9 1.7-2.3-0.3-0.1-2.5 2.1-1.4 1-5.3 2.7-1.6 1.4-1.4 2.1zM162.6 121l1.5 5.7 1 6.7 0.4 1.3 1.4 2.2 0.2-0.2-0.5-1.1-0.8-3.6-1.5-8.3-1.5-2.8zM204.4 126.8l2 2.2 7.5 6 3.5 3.3 0.1-0.1-1.9-2.8-2.2-2.1-8.8-6.7zM37.5 146.9l3.5-3.6 4.4-3.6 5.4-3.5 5.8-3 5.6-2.3 5.8-1.8 6-1.2 6.2-0.8 4.8-0.2 4.2 0.2 4.1 0.3 4.2 0.7 6.1 1.6 12.9 4.6 8.4 2.6 9.5 2 6.7 0.9 0-0.3-6.6-1.2-9.3-2.4-9.7-3.1-11.6-4.2-5.5-1.6-4.2-0.8-4.9-0.5-4.3-0.2-4.9 0.1-6.3 0.8-6.2 1.3-5.9 1.9-6.2 2.7-4.7 2.6-4.9 3.5-4.3 3.8-4.2 4.6zM83.6 138.3l3-2.2 5.4-3 3.6-1.4 3.7-0.7 4.3 0 4 1 2.2 1 3.1 1.7 1.5 1 1.4 1.2 0.2-0.2-1.7-1.8-1.4-1.3-1.5-1.1-3.4-1.4-4.3-0.9-2.5-0.1-2.6 0.1-4.5 0.9-2.6 0.9-1.9 0.9-2.4 1.6-3.8 3.7zM237.7 145.3l-2.7-2.3-2.1-1.4-3.5-1.7-4.1-1.6-3.4-0.8-3.3-0.2-1.9 0.1-3.6 0.7 0 0.2 2.4-0.2 5 0.2 3.2 0.5 2.7 0.6 2.7 1.1 2.1 1 6.3 4.1zM43.3 148.3l-0.6-3 0.1-2.7 0.6-2.4 1.4-2.5 1.9-2.1 2.3-1.6 2.7-1.3 3.4-0.8 2.5-0.2 2.4 0.1 2.3 0.5 2.1 0.8 1.9 1.1 1.5 1.4 1.1 1.8 0.6 1.6 0.2 1.5-0.1 1.5-0.4 1.3-0.7 1.2-0.8 1-1.5 1-1.1 0.6-1.7 0.4-1.2 0-1.2-0.2-1.7-1-1.2-1.8-0.2-1 0-1 0.4-1 0.6-0.7 0.8-0.7 1-0.4 1-0.3 1.1 0.1 1 0.3 0.9 0.7 0.2-0.2-1.5-0.9-1.7-0.3-1.7 0.3-1.5 0.9-1.2 1.3-0.4 1.9 0.4 1.9 0.6 1 1 1.1 1.3 0.7 1.4 0.4 1.4 0.2 2-0.3 1.9-0.8 1.3-0.9 1.2-1.1 0.9-1.3 0.6-1.5 0.3-1.2 0-1.8-0.2-1.3-0.4-1.4-1-1.8-0.9-1.2-1.5-1.3-1.2-0.8-1.8-0.8-3.5-0.9-4.2 0-4.2 0.9-2.9 1.2-2.7 1.6-1.9 1.8-1.4 2.1-0.9 2.4-0.4 2.6 0.2 2.3 0.8 3.1zM201.7 158.4l-0.7-1.9-0.3-2.2 0.1-1.9 0.7-2.1 1.1-1.6 1.5-1.3 1.8-1 2.6-0.8 2.2-0.3 2.3 0.1 2.2 0.3 1.7 0.5 1.8 0.9 1.3 1 1.1 1.5 0.6 1.3 0.3 1.5-0.1 1-0.4 1.4-0.7 1.1-1 1-1.2 0.7-1.3 0.5-1.8 0.3-2.1-0.5-1-0.6-0.6-0.6-0.5-0.7-0.4-1.3-0.1-1 0.2-0.9 0.5-0.7 0.6-0.6 1.7-0.6 0.9 0.1 1 0.3 0.9 0.5 0.7 0.9 0.3-0.1-1.2-1.4-1.5-0.8-1.1-0.1-1.1 0.1-1.6 0.6-0.8 0.8-0.6 1.1-0.1 2 0.4 1.2 0.5 1 1.5 1.5 1.4 0.6 1.6 0.3 1.5-0.1 2.1-0.5 1.4-0.8 1.3-1 1-1.3 0.7-1.6 0.2-2.4-0.6-2.5-1.6-2.2-2.2-1.7-2.7-1.1-3.4-0.6-3.6 0.2-3.3 0.9-2.2 1.2-1.4 1.2-1.1 1.4-0.8 1.8-0.3 1.9 0.1 1.5 0.5 2.2 0.9 2.4zM122.5 149.7l-0.6-1.1-0.3-1.6 0-1.3 0.4-1.4 0.6-1 1.2-1 1.5-0.8 1.3-0.5 2.3-0.2 2.4 0.5 2 1.1 1.6 1.8 0.3 1.1-0.1 1.3-0.6 0.9-1.2 0.9-1.6 0.3-1.2-0.2-1-0.8-0.5-0.9-0.2 0.1 0.7 1.4 1.2 1 0.9 0.3 1.1 0.1 1.5-0.4 0.8-0.6 0.7-0.8 0.6-1.6-0.2-1.8-0.6-1.2-1.6-1.6-1.8-1.1-2.1-0.5-2.6-0.2-2.5 0.5-1.8 0.9-1.7 1.6-0.7 1.3-0.2 1 0.3 2 1.5 2.6zM13 148.5l3.4-1.1 4-0.8 3.8-0.4 4.2 0.2 3.5 0.4 3.4 0.7 12.3 3.3 5.1 1.2 4.6 0.6 4.8 0 3.7-0.5 3.1-0.7 13.2-4.9 4.6-1.4 4.6-1.2 7.5-1.2 3.8-0.2 3.8 0 7.1 0.8 6.9 1.7 5.8 2 12.3 5 7.7 2.3 4 0.9 3.3 0.4 3.1 0.3 3.8 0 3.1-0.3 3.8-0.5 3.8-0.8 3.9-1.1 7.4-2.8 11.4-4.9 7.1-2.4 3.6-0.8 4.2-0.6 3.7-0.3 4.3-0.2 9 0.5 9.8 1.5 9.9 2.3 15.2 4.4 0.1-0.2-15.2-4.7-11.3-2.8-9.7-1.7-4.6-0.4-3.8-0.1-4.4 0.1-3.7 0.4-4.3 0.6-3.7 0.9-6.7 2.1-12.1 5.3-6.7 2.4-3.8 1.1-3.7 0.8-6.6 0.8-3.7 0-3.1-0.2-7.1-1.3-7.6-2.2-12.3-4.9-5.9-2-7-1.6-3.3-0.5-4-0.3-3.8-0.1-3.9 0.3-7.7 1.3-4.5 1.1-4.7 1.5-12.5 4.6-3.1 0.7-3.6 0.5-4.7 0.1-4.5-0.6-4.4-0.9-12.9-3.2-7.1-1-4.2 0-3.8 0.3-4 0.8-4.1 1.3zM18.8 160l3.8-1 3.9-0.6 3.9-0.3 4.5 0.1 8.5 0.8 21.1 3.4 6.6 0.6 5.3-0.1 4.6-0.4 3.9-0.7 12.4-4 8.4-1.9 8.1-0.9 4.1-0.2 4.6 0.1 4 0.4 4.6 0.7 4 0.8 4.6 1.2 8 2.7 10.9 4.6 6.8 2.1 7.5 1.3 7.5 0.4 4.8-0.2 4.7-0.4 4.8-0.8 5.4-1.2 10.2-3 16.4-6 4.9-1.3 4.3-0.8 4.9-0.2 4.5 0.4 4.7 1.2 9.2 3.2 0-0.3-9.1-3.2-4.8-1.3-4.4-0.6-5.1 0.1-4.4 0.7-4.9 1.3-4.7 1.5-11.8 4.4-10.1 3-4.7 1-4.7 0.7-4.7 0.5-4.7 0.2-4-0.1-4.1-0.4-7.3-1.3-6.7-2.1-10.8-4.6-8.1-2.8-4.7-1.3-4-0.8-4.8-0.7-4-0.3-4.8-0.1-4.1 0.2-8.2 1-8.5 2-12.3 4-3.9 0.7-4.5 0.5-5.2 0-5.2-0.3-21.7-3.1-8.6-0.7-4.6-0.1-4.6 0.4-3.9 0.6-3.8 1zM11.5 172.9l4.3-0.9 4.2-0.7 4.9-0.3 4.7 0 9.4 0.7 21.6 2.8 6.6 0.4 5.9-0.1 4.7-0.5 4.8-0.8 12.5-3.5 8.4-1.7 9-1 9.7-0.1 10.3 0.9 10.4 1.6 10.5 2.2 16.6 4.3 8.6 1.7 9 1.1 8.9 0.4 5.4-0.2 6.1-0.6 5.4-0.8 6.3-1.2 9.9-2.6 17.1-5.6 5.9-1.3 1.9-0.1 1.3 0.3 0.9 0.6 2.8 2.4 2.5 1.2 0.1-0.3-2.7-1.3-2.5-2.3-0.9-0.6-1.7-0.4-2.1 0.1-6.4 1.3-17.9 5.3-11.3 2.8-5.4 1-5.4 0.7-5.3 0.4-4.7 0.1-8.8-0.3-8.9-1.1-7.9-1.6-16.6-4.3-11.2-2.5-11.1-1.7-10.5-0.8-9.1 0.1-9.1 1-8.5 1.7-11.8 3.4-4.6 0.8-4.6 0.4-5.2 0.1-5.2-0.2-22.3-2.3-9.4-0.5-5.4 0.1-4.9 0.4-4.9 0.7-4.3 1zM46.1 183l4.1-0.8 4.1-0.6 9-0.4 8.4 0.3 23.5 1.5 11.3 0.1 7.6-0.6 10.6-1.7 7.1-0.9 7.8-0.5 8.4-0.1 8.5 0.3 8.4 0.7 10.7 1.4 14.4 2.4 4.8 0.5 4.6 0.1 4.3-0.2 4.7-0.4 13.7-2.3 4.9-0.6 5.2-0.2 3.3 0.2 3.5 0.4 0.1-0.3-6.3-0.6-5.8 0-5.6 0.5-15.8 2-4.8 0.3-4.4 0-7.1-0.6-13.6-2.3-10-1.2-9.9-0.8-9.9-0.2-7.8 0.2-7.1 0.6-7.2 0.9-9.2 1.4-6.8 0.6-10.4 0-21.3-1.5-10-0.2-5.6 0.2-4.9 0.4-4.8 0.7-4.8 1zM26 154.2l4.5-1 6.5-0.8 5.7 0.1 11.6 0.8 5.3 0.1 5.2-0.4 4.3-1 0-0.2-3.7 0.7-5.1 0.2-16.2-0.9-7.1 0.1-5.2 0.5-5.9 1.5zM216 164.3l4.6-1 6.5-0.7 16.3 0.1 5.3-0.2 6.2-1.1 0-0.3-3.5 0.6-6 0.3-12.8-0.3-5.6 0.2-5 0.6-6 1.6zM86.4 154.2l4.9-0.9 7.6-0.5 6.3 0.2 12.5 0.8 4.9 0 4.9-0.6 2.1-0.4 0-0.3-4.2 0.4-7.6 0.2-15.4-1-5.6-0.1-4.9 0.5-5.5 1.5zM154.1 153.5l3.6-0.7 7.9-0.6 4.2 0 9.8 0.5 4.7-0.1 4-0.5 3.2-0.8 0-0.2-3.2 0.5-5.3 0.2-16-0.3-5 0.2-3.7 0.4-4.3 1.1zM183.4 63.4l-0.2 1.5-0.8 1.9-0.9 0.9-1.5 0.5-1.5-0.5-0.9-0.9-0.6-1.2-0.3-1.5 0-1.5 0.6-2.1 1.2-1.4 1-0.5 1.5 0.2 1 0.7 1 1.7 0.3 1.4zM182.3 62.8l-0.4-1.7-0.5-0.8-1-0.7-0.8 0-0.7 0.4-0.6 0.7-0.6 1.5-0.1 1.2 0.1 1.1 0.6 1.6 1 0.9 0.7 0.2 0.7-0.2 1-0.9 0.6-1.6 0.1-1.1zM183.4 79.2l-0.2 1.5-0.8 1.9-0.9 0.9-1.5 0.5-1.5-0.5-0.9-0.9-0.6-1.2-0.3-1.4 0-1.6 0.6-2 1.2-1.5 1-0.5 1.5 0.2 1 0.7 1 1.7 0.3 1.4zM182.3 78.6l-0.4-1.6-0.5-0.9-1-0.7-0.8 0-0.7 0.4-0.6 0.7-0.6 1.5-0.1 1.2 0.1 1.2 0.6 1.5 1 0.9 0.7 0.2 0.7-0.2 1-0.9 0.6-1.5 0.1-1.2zM183.4 95l-0.4 2.2-0.6 1.3-0.9 0.8-1.5 0.6-1-0.3-1-0.7-1-1.7-0.3-1.4 0-1.5 0.6-2.1 1.2-1.5 1-0.4 1.5 0.2 1 0.6 1 1.7 0.3 1.5zM182.3 94.4l-0.4-1.6-0.5-0.8-1-0.7-0.8 0-0.7 0.3-0.6 0.7-0.6 1.6-0.1 1.1 0.1 1.2 0.6 1.5 1 1 0.7 0.2 0.7-0.2 1-1 0.6-1.5 0.1-1.2z") !important;
@@ -521,11 +522,12 @@ a:hover {
   content: "" !important;
   position: absolute !important;
   left: 50% !important;
-  top: -192px !important;
-  transform: translateX(calc(-50% + 35px)) !important;
+  top: -226px !important;
+  transform: translateX(calc(-50% + 58px)) scale(1.18) !important;
+  transform-origin: center top !important;
   width: 274px !important;
   height: 195px !important;
   pointer-events: none !important;
   z-index: 0 !important;
-  background: radial-gradient(circle at 180px 37px, rgba(255, 236, 180, 0.26), transparent 34px) !important;
+  background: radial-gradient(circle at 180px 37px, rgba(242, 248, 255, 0.25), rgba(215, 234, 255, 0.08) 22px, transparent 42px) !important;
 }
