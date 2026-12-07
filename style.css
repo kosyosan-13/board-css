@@ -204,7 +204,7 @@ body.board-black .post:not(.first) .post-head {
   padding: 4px 12px !important;
   font-size: 11px !important;
   line-height: 1.35 !important;
-  color: rgba(52, 62, 78, 0.94) !important;
+  color: #18202c !important;
   background: linear-gradient(
     135deg,
     rgba(232, 243, 255, 0.76) 0%,
@@ -223,20 +223,20 @@ body.board-black .post:not(.first) .post-head {
   z-index: 3 !important;
 }
 
-/* 付箋全体・上の行（レス番号＆名前）の文字色を濃いめグレーに */
+/* 付箋全体・上の行（レス番号＆名前）の文字色をしっかり濃いチャコールに */
 body.board-black #postList .post .post-head,
 body.board-black .post:not(.first) .post-head,
 #postList .post .post-head .post-no,
 #postList .post .post-head .name,
 .post:not(.first) .post-head .post-no,
 .post:not(.first) .post-head .name {
-  color: rgba(52, 62, 78, 0.94) !important;
+  color: #18202c !important;
 }
 
-/* 日時は少しだけ柔らかなグレーにして主役（名前）を引き立てる */
+/* 日時もくっきり読みやすい濃めグレーに */
 #postList .post .post-head .time,
 .post:not(.first) .post-head .time {
-  color: rgba(74, 86, 104, 0.85) !important;
+  color: #364152 !important;
   opacity: 1 !important;
 }
 
@@ -261,7 +261,7 @@ body.board-black #postList #r8.post .post-head,
 body.board-black #postList #r10.post .post-head,
 body.board-black #postList #r12.post .post-head {
   background: linear-gradient(135deg, rgba(226, 232, 240, 0.90), rgba(186, 196, 210, 0.78)) !important;
-  color: rgba(52, 62, 78, 0.94) !important;
+  color: #18202c !important;
 }
 
 /* Bグループ：アイスブルー（澄んだ青系） */
@@ -281,7 +281,7 @@ body.board-black #postList #r9.post .post-head,
 body.board-black #postList #r11.post .post-head,
 body.board-black #postList #r13.post .post-head {
   background: linear-gradient(135deg, rgba(207, 232, 255, 0.90), rgba(147, 197, 253, 0.76)) !important;
-  color: rgba(52, 62, 78, 0.94) !important;
+  color: #18202c !important;
 }
 
 /* =========================
