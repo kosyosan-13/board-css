@@ -535,17 +535,17 @@ a:hover {
   content: "" !important;
   position: absolute !important;
   right: auto !important;
-  left: -38px !important;
-  top: -215px !important;
-  width: 390px !important;
-  height: 255px !important;
+  left: -45px !important;
+  top: -235px !important;
+  width: 360px !important;
+  height: 270px !important;
   pointer-events: none !important;
   z-index: 0 !important;
   background: radial-gradient(
-    circle at 152px 68px,
-    rgba(242, 248, 255, 0.26) 0px,
-    rgba(215, 234, 255, 0.11) 24px,
-    rgba(185, 214, 255, 0.04) 48px,
-    transparent 74px
+    circle at 112px 92px,
+    rgba(242, 248, 255, 0.28) 0px,
+    rgba(215, 234, 255, 0.12) 22px,
+    rgba(185, 214, 255, 0.04) 44px,
+    transparent 68px
   ) !important;
 }
