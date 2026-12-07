@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&family=Slackside+One&display=swap');
 
 html, body, body *, input, textarea, select, button, a {
   font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
@@ -479,6 +479,12 @@ body.board-black #postList #r13.post .post-head {
   margin: 8px 0 14px;
   font-size: 13.5px !important;
   line-height: 25.5px;
+}
+
+/* 部分指定用：本文内で <span class="slackside">〜</span> を使った箇所だけフォント変更 */
+.post .post-body .slackside,
+#postList .post .post-body .slackside {
+  font-family: "Slackside One", "Klee One", "Hiragino Maru Gothic ProN", sans-serif !important;
 }
 
 #postList .post .post-actions {
