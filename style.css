@@ -405,6 +405,7 @@ body.board-black #postList #r13.post .post-head {
   color: #b8d6ff !important;
 }
 
+/* 元の文字を消すのは「記号に置き換えるリンク」だけに限定する */
 .btn-spacing a {
   position: relative !important;
   display: inline-flex !important;
@@ -412,8 +413,16 @@ body.board-black #postList #r13.post .post-head {
   justify-content: center !important;
   min-width: 20px !important;
   height: 20px !important;
-  font-size: 0 !important;
   text-decoration: none !important;
+  color: rgba(224, 236, 255, 0.9) !important;
+  font-size: 12px !important;
+}
+
+.btn-spacing a[href="#btm"],
+.btn-spacing a[href="#top"],
+.btn-spacing a[href*="/write"],
+.btn-spacing a[href*="/search"か] {
+  font-size: 0 !important;
   color: transparent !important;
 }
 
