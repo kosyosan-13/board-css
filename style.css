@@ -492,7 +492,7 @@ body.board-black #postList #r13.post .post-head {
 #postList .post .post-body p.line-text {
   margin: 8px 0 14px;
   font-size: 12.5px !important;
-  line-height: 1.8;
+  line-height: 1.8 !important;
 }
 
 /* 部分指定用：Yuji Boku（<span class="yuji">） */
