@@ -591,6 +591,10 @@ a:hover {
   margin: 14px auto;
 }
 
+.pile br {
+  display: none !important;
+}
+
 .pile .candle {
   display: none !important;
 }
