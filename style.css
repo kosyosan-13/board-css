@@ -1,7 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&family=Yuji+Boku&family=Yuji+Syuku&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Emoji:wght@400;500&family=Yuji+Boku&family=Yuji+Syuku&family=Zen+Kurenaido&display=swap');
 
 html, body, body *, input, textarea, select, button, a {
-  font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", "Zen+Kurenaido" sans-serif !important;
+  font-family: "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
+}
+
+.post .post-body .kurenaido,
+#postList .post .post-body .kurenaido {
+  font-family: "Zen Kurenaido", "Klee One", sans-serif !important;
 }
 
 html {
